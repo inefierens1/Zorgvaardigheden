@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reanimatie op de sportdag</title>
+<meta name="claude:search" content="Een serious game in het Nederlands over reanimeren en de AED, voor studenten Orthopedagogie. Je reanimeert een volwassene, een kind en een baby: je tikt borstcompressies op het juiste tempo, geeft beademingen, kleeft elektroden en bedient een AED. Getekende scènes in zwart-wit met rood en lichtblauw. Ook te vinden als EHBO-spel, reanimatiesimulatie of CPR-oefening.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--r:#ff645a;--b:#8cc8d2;--g:#e6e6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:16px/1.5 'Open Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,'Century Gothic',sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:0}
+:focus-visible{outline:4px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#000;color:#fff;padding:14px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+header h1{font-size:20px;font-weight:800;margin-right:auto}
+#steps{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex:1 1 420px;max-width:680px}
+#steps li{flex:1;background:#282828;color:#fff;padding:6px 8px;font-size:14px;font-weight:600}
+#steps li.now{background:var(--r);color:#000}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage{background:var(--b);overflow:hidden}
+#stage svg{display:block;width:100%;height:auto;max-height:64vh}
+#panel{padding:22px max(16px,3vw) 28px}
+#panel h2{font-size:clamp(23px,3vw,30px);font-weight:800;margin-bottom:10px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#stage{display:grid;align-items:end}#stage svg{max-height:none;overflow:visible}#panel{min-height:580px}}
+.case{font-weight:700;margin-bottom:6px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{text-align:left;background:#fff;border:2px solid #000;padding:12px 14px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts button:hover:not(:disabled){background:var(--b)}
+.opts button.no{background:var(--g);text-decoration:line-through;cursor:default}
+.opts button.ok,.opts button.on{background:#000;color:#fff}
+.opts button.on:hover{background:#282828!important}
+.fb{padding:14px 16px;margin-top:16px;background:var(--r)}
+.fb.good{background:#000;color:#fff}
+.fb b{display:block;font-family:Nunito,sans-serif;font-size:18px;margin-bottom:4px}
+.fb p{margin:0}
+.go{background:var(--r);border:0;padding:12px 24px;font-weight:700;margin-top:16px}
+.go:hover:not(:disabled){background:#000;color:#fff}
+.go:disabled{background:var(--g);cursor:default}
+.link{background:none;border:0;padding:8px 0;margin:16px 0 0 18px;text-decoration:underline;font-weight:600}
+.item{background:var(--g);padding:16px;font-size:18px;font-weight:600;margin-top:12px}
+.hot{cursor:pointer}.hot .hit{fill:transparent}
+.hot:hover .hit,.hot:focus-visible .hit{fill:rgba(255,255,255,.4);stroke:#000;stroke-width:3}
+.hot:focus-visible{outline:none;box-shadow:none}
+.lab{font:700 17px 'Open Sans',Arial,sans-serif;text-anchor:middle}
+@media(max-width:600px){.lab{display:none}#steps li{font-size:13px;padding:6px}}
+#hold{width:100%;min-height:84px;background:var(--r);border:0;font-weight:700;font-size:18px;margin-top:12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hold.on{background:#000;color:#fff}
+#clock{font:800 34px/1.1 Nunito,sans-serif;margin-top:12px}
+#gauge{position:relative;height:44px;background:var(--g);margin-top:10px}#gauge .z{position:absolute;left:40%;width:20%;top:0;bottom:0;background:var(--b)}#gauge .m{position:absolute;top:-4px;bottom:-4px;width:8px;background:#000;left:0;margin-left:-4px}#gauge span{position:absolute;top:11px;font-size:14px;font-weight:700}
+#beat{display:inline-block;width:22px;height:22px;background:var(--g);vertical-align:-5px;margin-right:8px}#beat.on{background:var(--r)}
+.bar{height:14px;background:var(--g);margin-top:8px}.bar i{display:block;height:100%;width:0;background:#000}
+</style>
+<header><h1>Reanimatie op de sportdag</h1><ol id="steps"></ol></header>
+<main><div id="stage"></div><section id="panel" aria-live="polite"></section></main>
+<style>
+#nav{background:var(--g);padding:20px max(16px,3vw) 24px}
+#nav h2{font-size:19px;font-weight:800;margin-bottom:12px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+#tiles button{background:#fff;border:0;text-align:left;padding:10px 12px;min-height:72px;font-size:15px}
+#tiles button b{display:block}
+#tiles button:hover:not(:disabled){background:var(--b)}
+#tiles button.got{background:#000;color:#fff}#tiles button.got:hover{background:#282828}
+#tiles button.cur{background:var(--r);color:#000}
+#tiles button:disabled{cursor:default;color:#333;background:#f4f4f4}
+footer{padding:16px max(16px,3vw) 32px;font-size:14px}footer p{max-width:90ch}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:14px 0 18px}
+.res div{background:var(--b);padding:12px 14px}.res strong{display:block;font:800 32px/1 Nunito,sans-serif;margin-bottom:4px}
+.rev{padding:0;margin:8px 0 16px;list-style:none}.rev li{border-top:1px solid #000;padding:10px 0}.rev b{display:block}
+textarea{width:100%;min-height:96px;font:inherit;border:2px solid #000;padding:10px;border-radius:0;background:#fff;color:#000}
+</style>
+<section id="nav"><h2>Kies een casus</h2><div id="tiles"></div></section>
+<footer>
+  <p>Oefenspel voor Zorgvaardigheden, bachelor Orthopedagogie, KdG Hogeschool. Personen en plaatsen zijn verzonnen. Speel het als voorbereiding op de les of achteraf als herhaling. Het vervangt het oefenen van de technieken in de les niet. Bel bij een echt noodgeval 112.</p>
+  <p>Inhoud gebaseerd op de lespresentatie Reanimatie en defibrillatie van Rode Kruis-Vlaanderen en op de rubriek Zorgvaardigheden. Dit is geen uitgave van het Rode Kruis.</p>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const STEPS=['Veiligheid','Toestand','Hulp','Verder helpen'];
+/* INHOUD. cat: m = vier stappen, t = compressies en beademingen, a = AED. Bij keuzevragen is de eerste optie telkens juist, het spel schudt ze. v = welke tekening. */
+const C=[
+{id:'vol',n:'Paul, 58 jaar',w:'Volwassene',end:'De ambulanciers nemen over. Je vertelt wat je zag, wanneer je startte en hoeveel schokken de AED gaf. Praat achteraf met iemand over wat je meemaakte.',q:[
+ {type:'choice',cat:'m',step:0,v:'scene',name:'Veiligheid',t:'Paul stort in elkaar',x:['Paul is vrijwilliger op de sportdag. Hij zakt plots in elkaar naast de scoretafel. Wat doe je eerst?'],o:[
+  ['Ik kijk of het veilig is en ga dan naar Paul toe.','Er is geen gevaar in de zaal. Dit kost je maar een paar seconden en hoort ook op het examen bij stap 1.'],
+  ['Ik ren meteen naar Paul en begin te drukken.','Je weet nog niet of het veilig is en ook niet of Paul normaal ademt. Volg de vier stappen.'],
+  ['Ik haal water en een stoel voor Paul.','Paul ligt stil op de grond. Hij heeft iemand nodig die zijn toestand beoordeelt.']]},
+ {type:'order',cat:'m',step:1,v:'scene',name:'Toestand beoordelen',t:'Hoe is Paul eraan toe?',x:['Klik de handelingen aan in de juiste volgorde. Paul zal niet reageren en niet normaal ademen.'],o:['Aan zijn schouders schudden en luid vragen: “Gaat het?”','Zijn hoofd achterover kantelen en zijn kin optillen','Maximaal 10 seconden kijken, luisteren en voelen','Iemand aanduiden om te helpen'],hint:['Je weet nog niet of Paul bij bewustzijn is.','Zijn luchtweg is misschien afgesloten. Dan heeft kijken naar de ademhaling geen zin.','Je weet nog niet of Paul normaal ademt.',''],ok:'Reageert iemand niet en ademt die niet normaal, dan schakel je meteen hulp in.'},
+ {type:'look',cat:'m',step:1,v:'side',name:'Gasping herkennen',t:'Ademt Paul normaal?',x:['Je houdt zijn luchtweg open. Kijk naar zijn borstkas, luister en voel aan zijn mond en neus. Je krijgt maximaal 10 seconden.']},
+ {type:'choice',cat:'m',step:2,v:'scene',name:'112 en AED',t:'Sam en Fien staan naast je',x:['Paul is bewusteloos en ademt niet normaal. Wat zeg je?'],o:[
+  ['“Sam, bel 112 op luidspreker. Fien, haal de AED aan de ingang.”','Twee mensen, twee duidelijke opdrachten. Jij start intussen. Doe dit meteen: op het examen is na 1 minuut of 2 cyclussen te laat.'],
+  ['“Kan iemand 112 bellen? En hangt hier ergens een AED?”','Iedereen kijkt naar elkaar. Spreek mensen aan met hun naam en geef elk één opdracht.'],
+  ['“Ik reanimeer eerst enkele minuten. Daarna bellen we 112.”','Zo komt de ambulance minuten later aan. Je hebt twee mensen bij je die nu kunnen helpen.']]},
+ {type:'spots',cat:'t',step:3,v:'top',name:'Plaats van de handen',t:'Waar druk je?',x:['Je knielt naast Paul, ter hoogte van zijn borstkas. Klik op de plaats waar je de hiel van je hand zet.'],need:['mid'],spots:{mid:[312,150,96,70,'Midden van de borstkas',''],hart:[424,140,86,70,'Linkerkant van de borstkas','Dat is te ver opzij. Het hart ligt meer in het midden dan je denkt.'],zwaard:[312,236,96,56,'Onderste punt van het borstbeen','Dat is te laag. Druk hier kan inwendige letsels geven.'],buik:[312,306,96,80,'Buik','Op de buik druk je niet. Zo pomp je geen bloed rond.']},ok:'Het midden van de borstkas, op de onderste helft van het borstbeen. Je zet de hiel van je andere hand erbovenop.'},
+ {type:'multi',cat:'t',step:3,v:'press',name:'Techniek borstcompressies',t:'Hoe geef je goede compressies?',x:['Kies de vijf juiste punten.'],o:[[1,'Vingers in elkaar haken en omhoog tillen'],[1,'Armen gestrekt houden'],[1,'Schouders loodrecht boven de borstkas'],[1,'Minstens 5 en hoogstens 6 cm diep drukken'],[1,'De borstkas volledig laten terugveren'],[0,'Ellebogen buigen om kracht te sparen'],[0,'Tussen twee compressies op de borstkas steunen'],[0,'Je handen telkens optillen en opnieuw plaatsen']],ok:'Deze punten staan bijna letterlijk op de afvinklijst van het examen. Je handen blijven altijd contact houden met de borstkas.',no:'Denk aan een pomp: recht van boven, diep genoeg en telkens helemaal terug laten komen.'},
+ {type:'tempo',cat:'t',step:3,v:'press',num:30,name:'30 borstcompressies',t:'Geef 30 borstcompressies',x:['Tik op de knop of op de spatiebalk. Blijf tussen 100 en 120 per minuut.']},
+ {type:'choice',cat:'t',step:3,v:'press',name:'Volledig terugveren',t:'Waarom laat je de borstkas terugveren?',x:['Na elke compressie laat je de borstkas helemaal omhoogkomen.'],o:[
+  ['Zo kan het hart zich opnieuw vullen met bloed.','Vult het hart zich niet, dan pomp je bij de volgende compressie weinig bloed rond.'],
+  ['Zo krijgen mijn armen even de tijd om te rusten.','Je pauzeert net zo weinig mogelijk. Denk aan wat er in het hart gebeurt.'],
+  ['Zo voorkom ik dat er een rib van Paul breekt.','Daar gaat het hier niet om. Wat heeft een pomp nodig voor ze opnieuw kan pompen?']]},
+ {type:'choice',cat:'t',step:3,v:'side',name:'Zakmasker',t:'Je gebruikt een zakmasker',x:['Je mag kiezen: met zakmasker of mond op mond. Vandaag heb je een zakmasker bij. Hoe plaats je het?'],o:[
+  ['Het smalle deel over de neus, het brede deel op de kin.','Het masker sluit mond en neus samen af, dus de neus dichtknijpen is niet nodig. Beadem je mond op mond, dan knijp je de neus wel dicht.'],
+  ['Het brede deel over de neus, het smalle deel op de kin.','Zo ontsnapt er lucht langs de zijkanten. Draai het masker om.'],
+  ['Alleen over de mond, terwijl ik de neus dichtknijp.','Een zakmasker is gemaakt om mond en neus samen te bedekken.']]},
+ {type:'blow',cat:'t',step:3,v:'side',num:2,name:'2 beademingen',t:'Geef 2 beademingen',x:['Kantel het hoofd achterover en til de kin op. Houd de knop ongeveer 1 seconde ingedrukt en laat los. Kijk of de borstkas omhoogkomt.']},
+ {type:'choice',cat:'a',step:3,v:'press',aed:1,name:'AED komt aan',t:'Fien is terug met de AED',x:['Je zit midden in een reeks compressies. Wat doe je?'],o:[
+  ['Ik blijf drukken. Fien zet de AED aan en kleeft de elektroden.','Zo onderbreek je de compressies zo weinig mogelijk. De AED vertelt stap voor stap wat jullie moeten doen.'],
+  ['Ik stop met drukken en lees eerst samen met Fien de uitleg.','Elke pauze betekent dat er geen bloed naar de hersenen gaat. Laat Fien de AED klaarmaken.'],
+  ['Ik blijf drukken. De AED mag pas aan als de ambulance er is.','Een AED is gemaakt voor iedereen. Hoe vroeger hij gebruikt wordt, hoe beter.']]},
+ {type:'spots',cat:'a',step:3,v:'top',name:'Elektroden kleven',t:'Waar kleeft Fien de elektroden?',x:['De borstkas is ontbloot. Klik op de twee juiste plaatsen. Je kijkt naar Paul van bovenaf: zijn linkerkant zie je rechts.'],need:['sleutel','oksel'],spots:{sleutel:[224,108,82,84,'Onder het rechtersleutelbeen',''],oksel:[448,196,70,92,'Onder de linkeroksel',''],mid:[320,150,80,70,'Midden van de borstkas','Daar geef je compressies. De stroom moet dwars door het hart gaan.'],links:[414,104,82,84,'Onder het linkersleutelbeen','Aan die kant kleeft de elektrode lager, onder de oksel.'],buik:[312,306,96,80,'Buik','Elektroden kleef je op de borstkas. De tekening op de verpakking helpt je.']},ok:'Eén onder het rechtersleutelbeen, naast het borstbeen. Eén onder de linkeroksel. Zo loopt de stroom door het hart.'},
+ {type:'choice',cat:'a',step:3,v:'aed',name:'Afstand bewaken',t:'“Analyse van het hartritme”',x:['De AED praat. Sam houdt de hand van Paul vast. Wat doe je?'],o:[
+  ['Ik zeg luidop “Iedereen afstand” en maak een breed handgebaar.','Je kijkt of niemand Paul aanraakt, ook jijzelf niet. Dat doe je bij de analyse en opnieuw voor de schok.'],
+  ['Ik ga verder met drukken tot de AED klaar is met de analyse.','Door je bewegingen kan de AED het hartritme niet goed lezen. Nu pauzeer je wel even.'],
+  ['Ik laat Sam zitten, want alleen bij de schok is er gevaar.','Ook tijdens de analyse mag niemand Paul aanraken. Anders kan de meting fout zijn.']]},
+ {type:'choice',cat:'a',step:3,v:'aed',name:'Na de schok',t:'De schok is gegeven',x:['Je drukte op de schokknop. Paul beweegt niet. Wat nu?'],o:[
+  ['Ik start meteen opnieuw met 30 compressies en 2 beademingen.','Dat doe je na een schok en ook als er geen schok nodig is. Na ongeveer 2 minuten analyseert de AED opnieuw.'],
+  ['Ik wacht rustig op de volgende boodschap van de AED.','Dan ligt Paul 2 minuten zonder hulp. Tussen twee analyses door reanimeer je.'],
+  ['Ik haal de elektroden eraf en controleer zijn hartslag.','De elektroden blijven zitten. De hartslag hoef je niet te controleren.']]},
+ {type:'choice',cat:'m',step:3,v:'press',name:'Tot wanneer',t:'Tot wanneer ga je door?',x:['Je bent al enkele minuten bezig en je wordt moe.'],o:[
+  ['Tot hulpverleners overnemen of tot Paul weer normaal ademt.','Word je moe, laat dan iemand aflossen en verlies zo weinig mogelijk tijd. Alleen als je echt niet meer kunt, mag je stoppen.'],
+  ['Tot de AED zegt dat er geen schok meer nodig is.','Geen schok nodig betekent niet dat het hart weer pompt. Je gaat door met reanimeren.'],
+  ['Tot ik 10 reeksen van 30 en 2 heb gegeven.','Er is geen vast aantal. Kijk naar Paul en naar de hulpdiensten.']]}]},
+{id:'kind',n:'Mila, 6 jaar',w:'Kind',end:'De ambulance neemt Mila over. Een kind reanimeren laat niemand onberoerd. Praat erover met je mentor of iemand die je vertrouwt.',q:[
+ {type:'choice',cat:'m',step:1,v:'side',k:'kind',name:'Kind of volwassene',t:'Wanneer reanimeer je iemand als kind?',x:['Mila is 6. Bij haar is het duidelijk. Maar waar ligt de grens?'],o:[
+  ['Vanaf 1 jaar tot het begin van de puberteit.','De lichaamsbouw is belangrijker dan de echte leeftijd. Jonger dan 1 jaar is een baby.'],
+  ['Vanaf 3 jaar tot de dag dat iemand 18 wordt.','Een tiener heeft vaak al het lichaam van een volwassene. Kijk naar de lichaamsbouw.'],
+  ['Vanaf 1 jaar tot en met de leeftijd van 8 jaar.','De grens van 8 jaar geldt voor de elektroden van de AED, niet voor het reanimeren.']]},
+ {type:'choice',cat:'m',step:2,v:'side',k:'kind',name:'Alleen met een gsm',t:'Je bent alleen met Mila',x:['Ze reageert niet en ademt niet normaal. Je hebt je gsm in je hand. Wat doe je eerst?'],o:[
+  ['Eerst 5 beademingen geven en daarna 112 bellen.','Daarna ga je verder met compressies, met je gsm op luidspreker. Is er iemand bij je, dan belt die meteen 112.'],
+  ['Eerst 112 bellen en daarna de beademingen geven.','Bij een volwassene klopt dat. Een kind heeft meestal eerst zuurstof nodig.'],
+  ['Eerst 1 minuut reanimeren en daarna 112 bellen.','Dat doe je als je geen gsm bij de hand hebt.']]},
+ {type:'blow',cat:'t',step:3,v:'side',k:'kind',num:5,name:'5 eerste beademingen bij een kind',t:'Geef 5 beademingen',x:['Kantel haar hoofd achterover, til haar kin op en knijp haar neus dicht. Houd de knop telkens ongeveer 1 seconde ingedrukt.']},
+ {type:'choice',cat:'m',step:3,v:'side',k:'kind',name:'Waarom eerst beademen',t:'Waarom start je bij Mila met beademen?',x:['Bij Paul startte je met compressies.'],o:[
+  ['Bij een kind is het hart meestal niet de oorzaak.','Vaak is er eerst een probleem met de ademhaling. Het bloed bevat dan te weinig zuurstof.'],
+  ['Bij een kind zijn compressies veel te gevaarlijk.','Je geeft een kind ook compressies. Het gaat om wat het eerst nodig heeft.'],
+  ['Bij een kind kan de AED anders niet goed werken.','De AED staat hier los van. Denk aan de oorzaak van de hartstilstand.']]},
+ {type:'choice',cat:'t',step:3,v:'press',k:'kind',name:'Compressies bij een kind',t:'Hoe druk je bij Mila?',x:['Je zit naast haar, ter hoogte van haar borstkas.'],o:[
+  ['Met 1 hand in het midden, minstens 1/3 van de borstkas diep.','Je gaat niet dieper dan 6 cm. Lukt het niet met 1 hand, dan mag je er 2 gebruiken.'],
+  ['Met 1 hand in het midden, hoogstens 2 cm diep.','Dat is niet diep genoeg om bloed rond te pompen. Kijk naar de diepte van haar borstkas.'],
+  ['Met 2 duimen in het midden en je handen rond de borstkas.','Die techniek is voor een baby. Bij Mila kun je haar borstkas niet omvatten.']]},
+ {type:'tempo',cat:'t',step:3,v:'press',k:'kind',num:15,name:'15 borstcompressies bij een kind',t:'Geef 15 borstcompressies',x:['Bij een kind wissel je 15 compressies af met 2 beademingen. Het tempo blijft 100 tot 120 per minuut.']},
+ {type:'blow',cat:'t',step:3,v:'side',k:'kind',num:2,name:'2 beademingen bij een kind',t:'Geef 2 beademingen',x:['Blaas rustig tot haar borstkas omhoogkomt. Houd de knop ongeveer 1 seconde ingedrukt.']},
+ {type:'choice',cat:'a',step:3,v:'aed',k:'kind',name:'AED bij een kind',t:'Er is alleen een standaard-AED',x:['Er zitten geen kinderelektroden bij en het toestel heeft geen kinderstand. Wat doe je?'],o:[
+  ['Ik gebruik de standaard-AED toch.','Tot 8 jaar kies je bij voorkeur kinderelektroden of de kinderstand. Zijn die er niet, dan gebruik je de standaard-AED.'],
+  ['Ik gebruik de AED niet bij Mila.','Een kind heeft minder vaak een schok nodig, maar de AED gebruiken blijft aangeraden.'],
+  ['Ik kleef maar 1 elektrode bij haar.','Met 1 elektrode kan de AED niets meten. Je hebt er altijd 2 nodig.']]},
+ {type:'choice',cat:'a',step:3,v:'aed',k:'kind',name:'Elektroden te groot',t:'De elektroden raken elkaar',x:['Mila is klein. De twee elektroden passen niet naast elkaar op haar borstkas.'],o:[
+  ['Ik kleef er één op haar borstkas en één op haar bovenrug.','De tweede komt tussen de schouderbladen. Dit doe je bij kinderen en baby’s als de elektroden te groot zijn.'],
+  ['Ik laat de twee elektroden op haar borstkas overlappen.','Dan loopt de stroom niet door het hart. De elektroden mogen elkaar niet raken.'],
+  ['Ik knip de elektroden met een schaar op maat van haar.','Zo maak je de elektroden stuk. Zoek een andere plaats.']]}]},
+{id:'baby',n:'Lou, 7 maanden',w:'Baby',end:'De ambulance neemt Lou over. Dit is een van de zwaarste situaties die je kunt meemaken. Zoek achteraf steun, ook als je alles goed deed.',q:[
+ {type:'choice',cat:'m',step:1,v:'side',k:'baby',name:'Luchtweg bij een baby',t:'Hoe open je de luchtweg van Lou?',x:['Lou is met zijn mama op de sportdag. Hij reageert niet meer.'],o:[
+  ['Ik houd zijn hoofd neutraal en til zijn kin op met 1 vinger.','Het hoofd van een baby ligt vaak voorovergebogen. Kantel het een klein beetje tot het recht ligt. Een opgevouwen handdoek onder het bovenlichaam helpt.'],
+  ['Ik kantel zijn hoofd zo ver mogelijk achterover op de mat.','Dat doe je bij een kind of volwassene, en ook daar voorzichtig. Bij een baby kan de luchtweg zo net dichtgaan.'],
+  ['Ik leg zijn hoofd op een kussen, met zijn kin op de borst.','Zo plooit zijn luchtweg dicht. Zijn hoofd moet recht liggen.']]},
+ {type:'choice',cat:'t',step:3,v:'side',k:'baby',name:'Beademen bij een baby',t:'Hoe beadem je Lou?',x:['Hij ademt niet normaal. Zijn mama belt 112. Je start met 5 beademingen.'],o:[
+  ['Met mijn mond over zijn mond en zijn neus samen.','Je knijpt de neus niet dicht. Blaas rustig en voorzichtig tot je zijn borstkas ziet omhoogkomen.'],
+  ['Met mijn mond over zijn mond, met de neus dicht.','Zijn gezicht is daar te klein voor. Zo ontsnapt er lucht.'],
+  ['Met zo veel mogelijk lucht in één keer in zijn neus.','Te veel lucht komt in zijn maag terecht. Blaas rustig en stop als zijn borstkas omhoogkomt.']]},
+ {type:'blow',cat:'t',step:3,v:'side',k:'baby',num:5,name:'5 eerste beademingen bij een baby',t:'Geef 5 beademingen',x:['Houd de knop telkens ongeveer 1 seconde ingedrukt. Kijk naar de borstkas van Lou.']},
+ {type:'choice',cat:'t',step:3,v:'press',k:'baby',name:'Compressies bij een baby',t:'Hoe druk je bij Lou?',x:['Op het examen toon je dit op een babypop.'],o:[
+  ['Met 2 duimen in het midden en mijn handen rond zijn borstkas.','Dit is de twee-duimen-omcirkel-techniek. Je drukt minstens 1/3 van de borstkas in en laat ze volledig terugveren.'],
+  ['Met de hiel van 1 hand in het midden, 5 tot 6 cm diep.','Dat is veel te diep voor een baby. Kijk hoe klein zijn borstkas is.'],
+  ['Met 2 duimen in het midden, maar zo zacht mogelijk.','Dan pomp je geen bloed rond. Ook bij een baby moet je diep genoeg drukken.']]},
+ {type:'tempo',cat:'t',step:3,v:'press',k:'baby',num:15,name:'15 borstcompressies bij een baby',t:'Geef 15 borstcompressies',x:['Ook bij een baby is de verhouding 15 compressies en 2 beademingen. Het tempo blijft 100 tot 120 per minuut.']},
+ {type:'blow',cat:'t',step:3,v:'side',k:'baby',num:2,name:'2 beademingen bij een baby',t:'Geef 2 beademingen',x:['Mond over mond en neus. Houd de knop ongeveer 1 seconde ingedrukt.']},
+ {type:'choice',cat:'m',step:2,v:'side',k:'baby',name:'Alleen zonder gsm',t:'Stel: je bent alleen, zonder gsm',x:['Er is niemand bij je en je kunt niet bellen. Wat doe je?'],o:[
+  ['Ik reanimeer 1 minuut en ga dan met Lou in mijn armen bellen.','Een baby of klein kind kun je meedragen. Zo kun je snel weer verder met reanimeren.'],
+  ['Ik laat Lou meteen liggen en loop naar de dichtste telefoon.','Dan krijgt hij minutenlang geen zuurstof. Geef eerst 1 minuut hulp.'],
+  ['Ik blijf reanimeren tot er toevallig iemand langskomt.','Zonder 112 komt er geen ambulance. Na 1 minuut moet je hulp halen.']]}]},
+{id:'weet',n:'Vergelijk',w:'Verschillen en AED',end:'Je kunt de drie leeftijden uit elkaar houden. Op het examen krijg je er één van de drie.',q:[
+ {type:'sort',cat:'t',step:3,v:'trio',name:'Volwassene, kind of baby',t:'Bij wie hoort dit?',x:[],two:1,opt:['Volwassene','Kind','Baby'],it:[
+  ['Je start meteen met 30 borstcompressies.',0,'Zonder eerste beademingen. Daarna wissel je 30 compressies af met 2 beademingen.'],
+  ['5 beademingen, daarna 15 compressies met 1 hand.',1,'Bij een kind druk je minstens 1/3 van de borstkas diep.'],
+  ['Twee duimen op de borstkas, je handen eromheen.',2,'De twee-duimen-omcirkel-techniek.'],
+  ['Je mond gaat over de mond en de neus samen.',2,'Het gezicht is te klein om de neus apart dicht te knijpen.'],
+  ['Je drukt minstens 5 cm diep, met 2 handen op elkaar.',0,'En hoogstens 6 cm.'],
+  ['Het hoofd ligt neutraal, niet achterover.',2,'Bij een kind en een volwassene kantel je het hoofd wel achterover.']]},
+ {type:'sort',cat:'a',step:3,v:'aed',name:'AED in bijzondere situaties',t:'Wat doe je voor je de elektrode kleeft?',x:[],opt:['Afdrogen','Verwijderen','Ernaast kleven'],it:[
+  ['De borstkas is nat van het zweet.',0,'Ligt iemand in een plas water, dan verplaats je die ook.'],
+  ['Er zit een medicatieklever op de borstkas.',1,'Haal eerst de klever weg en kleef dan de elektrode.'],
+  ['Je voelt een pacemaker onder de huid.',2,'Houd minstens 10 cm afstand van de pacemaker.'],
+  ['Er zit een piercing op die plaats.',2,'Kleef nooit een elektrode over een juweel.']]}]},
+{id:'exam',n:'Proefexamen',w:'Alles na elkaar',end:'Dit was het hele verloop bij een volwassene. Oefen het nu op een pop, luidop en zonder pauzes.',q:[
+ {type:'order',cat:'m',step:null,v:'scene',name:'Volledig verloop',t:'Alles in de juiste volgorde',x:['Paul ligt op de grond. Klik de handelingen aan zoals je ze op het examen zou doen. Er zijn mensen in de buurt.'],o:['Kijken of het veilig is','Controleren of hij bij bewustzijn is','De luchtweg openen','Maximaal 10 seconden de ademhaling controleren','112 laten bellen en een AED laten halen','30 borstcompressies geven','2 beademingen geven','De AED aanzetten en de elektroden laten kleven','Luidop afstand bewaken bij de analyse en de schok','Meteen verder reanimeren'],hint:['Dit is stap 1. Vergeten telt op het examen als een kleine fout.','Je weet nog niet of hij reageert.','Je kunt de ademhaling pas controleren als de luchtweg open is.','Je weet nog niet of hij normaal ademt. Vergeten is een zware fout.','Je hebt nog geen hulp ingeschakeld. Vergeten is een zware fout.','Bij een volwassene start je met compressies.','Na 30 compressies volgt iets anders.','De AED is er. Gebruik hem.','Niemand mag het slachtoffer aanraken.',''],ok:'Dit is het verloop dat je lector afvinkt. Vergeet je 1 minimale handeling, dan kun je niet meer slagen op die poging. Je krijgt wel een tweede kans.'},
+ {type:'tempo',cat:'t',step:3,v:'press',num:30,solo:1,name:'30 compressies zonder hulp',t:'30 compressies, zonder maat',x:['Nu zonder ritme en zonder meter. Tel luidop mee. Je tempo zie je pas op het einde.']},
+ {type:'blow',cat:'t',step:3,v:'side',num:2,name:'2 beademingen in het proefexamen',t:'2 beademingen',x:['Hoofd achterover, kin omhoog, neus dicht of een zakmasker gebruiken. Ongeveer 1 seconde per beademing.']}]}];
+const fresh=()=>({c:null,i:0,intro:1,done:{},miss:{},seen:{},bad:{},refl:''});
+let S=fresh(),raf=0,ok=0,sortI=0,got=[];
+const cur=()=>C.find(c=>c.id==S.c),node=()=>cur()?.q[S.i],key=()=>S.c+S.i;
+
+/* TEKENING */
+const SK={vol:['#e8bd9b','#8a857a'],kind:['#c98f6b','#000'],baby:['#e8bd9b','#6f5038']};
+const wrap=(s,l,floor=330)=>`<svg viewBox="0 0 720 420" role="group" aria-label="${l}"><rect y="-400" width="720" height="820" fill="var(--b)"/><rect y="${floor}" width="720" height="${420-floor}" fill="#fff"/><rect y="${floor-4}" width="720" height="6" fill="#000"/>${s}</svg>`;
+const lying=(k,x,y,z)=>{const[s,h]=SK[k],top=k=='vol'?'#fff':'var(--r)';return k=='baby'?`<g transform="translate(${x},${y}) scale(${z})"><path d="M60 -10l34 -14 14 14z" fill="${s}"/><rect x="-6" y="-44" width="86" height="44" rx="22" fill="${top}"/><circle cx="-28" cy="-28" r="30" fill="${s}"/><path d="M-58 -26q0 -34 34 -32q-18 14 -18 54q-16 -6 -16 -22z" fill="${h}"/><path d="M-26 -40q4 -3 8 0" stroke="#000" stroke-width="3" fill="none"/><path d="M20 -30q16 16 34 16" stroke="${s}" stroke-width="13" stroke-linecap="round" fill="none"/></g>`:`<g transform="translate(${x},${y}) scale(${z})"><rect x="90" y="-32" width="136" height="22" rx="10" fill="#282828"/><rect x="84" y="-20" width="142" height="20" rx="10" fill="#000"/><path d="M212 0v-34q14 -8 18 4v30z" fill="${k=='vol'?'#8cc8d2':'#fff'}" stroke="#000" stroke-width="3"/><rect x="0" y="-48" width="112" height="48" rx="22" fill="${top}" ${k=='vol'?'stroke="#000" stroke-width="3"':''}/><path d="M26 -20q34 14 62 14" stroke="${s}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="-20" cy="-26" r="26" fill="${s}"/><path d="M-46 -20q-4 -30 24 -32q-12 14 -10 46q-12 -4 -14 -14z" fill="${h}"/><path d="M-18 -38q4 -3 7 0" stroke="#000" stroke-width="3" fill="none"/></g>`};
+const stand=(x,y,sk,top,hair,arm)=>`<g transform="translate(${x},${y})"><path d="M-11 94V160M11 94V160" stroke="#000" stroke-width="16"/><path d="M-26 158h23v10h-25zM3 158h23l2 10h-25z" fill="#282828"/><path d="M-27 46q27 -14 54 0l-4 54h-46z" fill="${top}"/><path d="${arm}" stroke="${sk}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-7" y="28" width="14" height="16" fill="${sk}"/><circle cy="14" r="21" fill="${sk}"/>${hair}<circle cx="-7" cy="15" r="2.4"/><circle cx="7" cy="15" r="2.4"/><path d="M-5 27q5 -5 10 0" stroke="#000" stroke-width="2.4" fill="none"/></g>`;
+const hall=`<g stroke="#fff" stroke-width="5" fill="none"><path d="M0 200h720"/><rect x="70" y="70" width="110" height="76"/><path d="M108 146h34M112 146l6 34h14l6 -34"/></g>`;
+const aedbox=(x,y,z=1)=>`<g transform="translate(${x},${y}) scale(${z})"><rect width="150" height="112" rx="10" fill="var(--r)" stroke="#000" stroke-width="5"/><rect x="18" y="16" width="70" height="44" fill="#000"/><path d="M24 40h14l6 -14 10 26 8 -12h20" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="118" cy="38" r="18" fill="#fff" stroke="#000" stroke-width="4"/><path d="M121 26l-10 14h8l-4 11 12 -15h-8z"/><text x="75" y="94" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="24">AED</text></g>`;
+const scene=()=>wrap(`${hall}${aedbox(610,84,.5)}<g><rect x="520" y="226" width="150" height="12" fill="#000"/><path d="M536 238v92M654 238v92" stroke="#000" stroke-width="9"/><rect x="566" y="186" width="58" height="40" fill="#fff" stroke="#000" stroke-width="4"/></g>${S.i>=3||S.c=='exam'?stand(70,196,'#6f452f','#fff','<path d="M-21 10q2 -20 21 -20t21 20q-10 -8 -21 -8t-21 8z"/>',ok&&S.i==3?'M-25 52l-6 36M25 52l14 10 -16 -36':'M-25 52l-6 36M25 52l6 36')+stand(146,190,'#e0ad86','#282828','<path d="M-24 44q-8 -54 24 -54t24 54l-8 -4q4 -30 -16 -32q-20 2 -16 32z" fill="#b5522f"/>','M-25 52l-6 36M25 52l6 36'):''}<ellipse cx="365" cy="392" rx="190" ry="10" fill="#b9d0d4"/>${lying('vol',290,392,1.15)}`,'De sportzaal. Paul ligt op de grond');
+function side(o={}){const k=node().k||'vol',[s,h]=SK[k],z={vol:1,kind:.84,baby:.8}[k],top=k=='vol'?'#fff':'var(--r)';
+ const head=k=='baby'?`<circle cx="152" cy="236" r="96" fill="${s}"/><path d="M58 262q-22 -122 98 -124q-40 30 -52 78q-6 60 -4 96q-34 -16 -42 -50z" fill="${h}"/><path d="M166 176q10 -8 20 0" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M182 156l14 -30q14 2 16 26z" fill="${s}"/><path d="M226 178q10 2 12 10" stroke="#000" stroke-width="5" fill="none"/>`:`<path d="M58 326q-40 -120 60 -166l60 60 -30 106z" fill="${h}"/><path d="M100 326q-18 -78 28 -122q20 -22 44 -26l14 -26q10 -4 12 8l2 22q16 2 16 12l-4 8q12 6 8 16l-6 6q22 20 26 44l70 18v40z" fill="${s}"/><path d="M146 196q10 -8 20 -4" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round"/><path id="mouth" d="M200 212l14 2" stroke="#000" stroke-width="4"/>`;
+ const mask=k=='vol'&&(S.i==9||S.i==8&&ok)?`<path d="M176 168l44 -22 26 66 -36 22z" fill="#e6f0f0" stroke="#000" stroke-width="4"/><path d="M216 176l28 -14 8 18 -28 12z" fill="#fff" stroke="#000" stroke-width="4"/>`:'';
+ const W=k=='baby'?`<path d="M236 330v-40q16 -44 90 -54q110 -10 180 30v64z" fill="${top}"/><path d="M500 262q90 -20 120 40l-20 28h-100z" fill="${s}"/>`:`<path d="M286 330v-44q20 -46 130 -66q130 -14 304 22l240 24v64z" fill="${top}" ${k=='vol'?'stroke="#000" stroke-width="4"':''}/>`;
+ const X=k=='baby'?360:440,Y=k=='baby'?236:219,hk='#6f452f';
+ const O='stroke="#000" stroke-width="4" stroke-linejoin="round"',fist=(x,y,w)=>`<path d="M${x-w/2} ${y+14}q0 -30 30 -32h${w-60}q30 2 30 32v18q0 12 -${w/8} 12t-${w/8} -4q-2 6 -${w/8} 6t-${w/8} -6q-2 6 -${w/8} 6t-${w/8} -6q-2 4 -${w/8} 4t-${w/8} -12z" fill="${hk}" ${O}/>${[1,2,3].map(q=>`<path d="M${x-w/2+w*q/4} ${y+12}v28" stroke="#000" stroke-width="3"/>`).join('')}`;
+ const arm=(x0,x1,y)=>`<path d="M${x0} -420L${x1} ${y}" stroke="${hk}" stroke-width="44"/><path d="M${x0} -420L${x1+(x0-x1)*.19} ${y-90}" stroke="#000" stroke-width="66"/>`;
+ const hands=o.hands?`<g id="hands">${k=='baby'?`<path d="M1340 -812L470 226" stroke="${hk}" stroke-width="50"/><path d="M1340 -812L540 142" stroke="#000" stroke-width="74"/><path d="M400 214q44 -26 86 0q30 40 0 88q-40 28 -80 4z" fill="${hk}" ${O}/>${[0,1,2,3].map(q=>`<rect x="${318+q*6}" y="${250+q*18}" width="112" height="21" rx="10" fill="${hk}" stroke="#000" stroke-width="3"/>`).join('')}<rect x="316" y="214" width="116" height="28" rx="14" fill="${hk}" ${O}/>`:k=='vol'?`${arm(X-190,X-8,Y-40)}${arm(X+190,X+8,Y-40)}${fist(X,Y-32,124)}${fist(X,Y-62,112)}`:`${arm(X+60,X,Y-36)}${fist(X,Y-34,108)}`}</g>`:'';
+ return wrap(`<g transform="translate(${k=='vol'?0:k=='kind'?50:90},326) scale(${z}) translate(0,-326)">${k=='baby'?'<rect x="20" y="316" width="640" height="16" fill="var(--b)" stroke="#000" stroke-width="3"/>':''}<g id="chest">${W}</g>${head}${mask}<g id="air" opacity="0" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round"><path d="M236 150l20 -22M250 172l26 -14M216 136l10 -26"/></g>${hands}</g>${o.aed?aedbox(560,300):''}`,'Het slachtoffer van dichtbij, van opzij')}
+function topv(){const n=node(),sp=n.spots,f=ok?n.need:got,s=SK.vol[0],pad=(x,y,a)=>`<g transform="translate(${x},${y}) rotate(${a})"><rect x="-34" y="-26" width="68" height="52" rx="10" fill="#fff" stroke="#000" stroke-width="4"/><path d="M4 -14l-12 16h9l-5 13 14 -18h-9z"/></g>`;
+ return `<svg viewBox="0 0 720 420" role="group" aria-label="Paul van bovenaf gezien, met ontblote borstkas"><rect y="-400" width="720" height="820" fill="var(--b)"/><path d="M330 40h60v50h-60z" fill="${s}"/><circle cx="360" cy="6" r="54" fill="${s}"/><path d="M306 0q0 -60 54 -60t54 60q-20 -26 -54 -26t-54 26z" fill="${SK.vol[1]}"/><path d="M336 4h14M370 4h14M348 32h24" stroke="#000" stroke-width="4"/><path d="M216 104q144 -40 288 0q28 10 28 40l-14 140 6 150h-328l6 -150 -14 -140q0 -30 28 -40z" fill="${s}"/><path d="M206 116q-46 14 -52 70l-24 180 36 6 40 -160zM514 116q46 14 52 70l24 180 -36 6 -40 -160z" fill="${s}" stroke="#000" stroke-opacity=".3" stroke-width="3"/><path d="M244 104q60 14 104 8M476 104q-60 14 -104 8M360 124v116M282 214q40 22 76 4M438 214q-40 22 -76 4" stroke="#000" stroke-opacity=".35" stroke-width="4" fill="none"/><circle cx="288" cy="186" r="7" fill="#a8674a"/><circle cx="432" cy="186" r="7" fill="#a8674a"/><circle cx="360" cy="348" r="5" fill="#a8674a"/><path d="M202 392h316v40h-316z" fill="#000"/>
+ ${f.includes('sleutel')?pad(266,150,-20):''}${f.includes('oksel')?pad(484,244,70):''}${n.need[0]=='mid'&&ok?'<path d="M322 150q38 -18 76 0v44q-38 26 -76 0z" fill="#6f452f" stroke="#000" stroke-width="4"/><path d="M340 156v34M360 152v44M380 156v34" stroke="#000" stroke-width="3"/>':''}
+ ${ok?'':Object.keys(sp).filter(h=>!f.includes(h)).map(h=>`<g class="hot" tabindex="0" role="button" data-h="${h}" aria-label="${sp[h][4]}"><rect class="hit" style="stroke:#000;stroke-width:2;stroke-dasharray:6 5" x="${sp[h][0]}" y="${sp[h][1]}" width="${sp[h][2]}" height="${sp[h][3]}"/></g>`).join('')}</svg>`}
+const aedv=()=>wrap(`<path d="M150 250q-60 60 60 80M210 290q240 40 330 40" stroke="#000" stroke-width="6" fill="none"/>${aedbox(170,70,2.1)}<g transform="translate(580,300)"><rect x="-44" y="-32" width="88" height="64" rx="10" fill="#fff" stroke="#000" stroke-width="5"/><path d="M5 -18l-15 20h11l-6 17 18 -23h-12z"/></g><g transform="translate(96,214)"><rect x="-44" y="-32" width="88" height="64" rx="10" fill="#fff" stroke="#000" stroke-width="5"/><path d="M5 -18l-15 20h11l-6 17 18 -23h-12z"/></g>`,'Een AED met twee elektroden',340);
+const trio=hot=>{const L=[['vol','Paul, volwassene',54,392,.77,0,240],['kind','Mila, kind',306,392,.72,240,240],['baby','Lou, baby',574,392,1,480,240]];return wrap(`${hall}${aedbox(560,70,.7)}<path d="M240 170v250M480 170v250" stroke="#000" stroke-width="4"/><rect x="522" y="384" width="160" height="14" fill="var(--b)" stroke="#000" stroke-width="3"/>${L.map(a=>`<g ${hot?`class="hot" tabindex="0" role="button" data-h="${a[0]}" aria-label="${a[1]}"`:''}>${hot?`<rect class="hit" x="${a[5]+6}" y="230" width="${a[6]-12}" height="184"/>`:''}${lying(a[0],a[2]+(a[0]=='baby'?8:0),a[0]=='baby'?384:a[3],a[4])}<text class="lab" x="${a[5]+120}" y="262">${a[1]}</text></g>`).join('')}`,'De sportzaal met drie casussen: een volwassene, een kind en een baby')};
+const draw=()=>{const n=node();$('#stage').innerHTML=!n?trio(!S.intro):n.v=='scene'?scene():n.v=='side'?side():n.v=='press'?side({hands:n.type!='choice'||ok||S.c=='vol',aed:n.aed}):n.v=='top'?topv():n.v=='aed'?aedv():trio();document.querySelectorAll('.hot').forEach(g=>{const f=()=>pick(g.dataset.h);g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}})};
+const chest=v=>{const c=$('#chest');c&&c.setAttribute('transform',`translate(0 330) scale(1 ${v}) translate(0 -330)`)};
+const press=v=>{chest(1-.24*v);$('#hands')?.setAttribute('transform',`translate(0 ${v*(node().k=='baby'?20:26)})`)};
+
+/* SPEL */
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const miss=()=>{S.miss[key()]=(S.miss[key()]||0)+1};
+const store=()=>{try{localStorage.setItem('kdg-reanimatie',JSON.stringify(S))}catch{}};
+function chrome(){const n=node();$('#steps').innerHTML=STEPS.map((s,k)=>`<li class="${n&&n.step==k?'now':''}"${n&&n.step==k?' aria-current="step"':''}>${k+1}. ${s}</li>`).join('');
+ const open=!S.intro;$('#tiles').innerHTML=C.map(c=>`<button id="t-${c.id}" data-c="${c.id}" class="${S.c==c.id?'cur':S.done[c.id]?'got':''}" ${open?'':'disabled'}><b>${c.n}</b>${c.w}${S.done[c.id]?', klaar':''}</button>`).join('');
+ $('#tiles').querySelectorAll('button').forEach(b=>b.onclick=()=>start(b.dataset.c))}
+function start(id){if(S.c==id)return;C.find(c=>c.id==id).q.forEach((_,k)=>{delete S.miss[id+k];delete S.bad[id+k];delete S.seen[id+k]});S.c=id;go(0)}
+function pick(id){const n=node();if(!n)return start(id);if(n.type!='spots'||ok)return;
+ if(n.need.includes(id)){got.push(id);$('.fb')?.remove();if(got.length==n.need.length)feedback(1,'Juiste plaats',n.ok,1);else{draw();feedback(1,n.spots[id][4],'Eén juist. Waar komt de andere?')}}else{miss();feedback(0,'Niet hier',n.spots[id][5])}}
+function feedback(good,title,txt,next){let f=$('.fb');if(!f){f=document.createElement('div');$('#panel').append(f)}f.className='fb'+(good?' good':'');f.innerHTML=`<b>${title}</b><p>${txt}</p>`;
+ if(next){ok=1;S.seen[key()]=1;store();draw();const last=S.i==cur().q.length-1,b=document.createElement('button');b.className='go';b.id='next';b.textContent=last?'Rond deze casus af':'Verder';b.onclick=()=>last?finish():go(S.i+1);f.after(b);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}}
+function go(i){S.i=i;store();render();scrollTo(0,0)}
+function finish(){const c=cur();S.done[c.id]=1;S.c=null;S.i=0;store();hub(c);scrollTo(0,0)}
+const el=(t,p,o)=>{const e=Object.assign(document.createElement(t),o);p.append(e);return e};
+const box=two=>el('div',$('#panel'),{className:'opts'+(two?' two':'')});
+const btn=(d,t,id)=>el('button',d,{id,textContent:t});
+function hub(c){ok=0;cancelAnimationFrame(raf);draw();chrome();const left=C.filter(c=>!S.done[c.id]).length,p=$('#panel');
+ if(S.intro){p.innerHTML=`<h2>Sportdag, 11 u.</h2><p>Je begeleidt een sportdag voor bewoners en hun families. Drie keer gaat het mis: met een volwassene, een kind en een baby. Jij reanimeert.</p><p>Je krijgt een knop om zelf te drukken en te beademen. Start met Paul als je dit voor het eerst doet. Een casus duurt 4 tot 10 minuten.</p><p>Dit thema kan zwaar vallen, zeker als je zelf iets hebt meegemaakt. Je mag altijd stoppen of een casus overslaan.</p><button class="go" id="start">Start met Paul</button> <button class="go" id="free">Ik kies zelf</button>`;$('#start').onclick=()=>{S.intro=0;S.c='vol';go(0)};$('#free').onclick=()=>{S.intro=0;store();hub()};return}
+ p.innerHTML=`<h2>${c?'Casus klaar':left?'Wat oefen je nu?':'Alles is gespeeld'}</h2>${c?`<p>${c.end}</p>`:''}<p>${left?`Nog ${left} van de ${C.length} casussen te gaan. Klik op een slachtoffer in de tekening of op een tegel onderaan.`:'Je hebt alle casussen gespeeld. Bekijk je resultaat of speel een casus opnieuw.'}</p><button class="go" id="result">Bekijk mijn resultaat</button>`;$('#result').onclick=end}
+function render(){ok=0;sortI=0;got=[];cancelAnimationFrame(raf);const n=node();if(!n)return hub();draw();chrome();const p=$('#panel'),c=cur();
+ p.innerHTML=`<p class="case">${c.n}, ${c.w.toLowerCase()} (${S.i+1} van ${c.q.length})</p><h2>${n.t}</h2>${n.x.map(x=>`<p>${x}</p>`).join('')}`;
+ if(n.type=='choice'){const d=box();shuffle(n.o).forEach((o,k)=>{const b=btn(d,o[0],'o'+k);b.onclick=()=>{if(o==n.o[0]){b.className='ok';d.querySelectorAll('button').forEach(e=>e.disabled=true);feedback(1,'Dat klopt',o[1],1)}else{miss();b.className='no';b.disabled=true;feedback(0,'Kijk wat er gebeurt',o[1])}}})}
+ if(n.type=='order'){let k=0;const d=box();shuffle(n.o).forEach((o,j)=>{const b=btn(d,o,'o'+j);b.onclick=()=>{if(o==n.o[k]){k++;b.className='ok';b.disabled=true;b.textContent=k+'. '+o;$('.fb')?.remove();if(k==n.o.length)feedback(1,'Juiste volgorde',n.ok,1)}else{miss();feedback(0,'Nog niet',n.hint[k])}}})}
+ if(n.type=='multi'){const d=box(),on=new Set(),need=n.o.filter(o=>o[0]).length;shuffle(n.o).forEach((o,j)=>{const b=btn(d,o[1],'o'+j);b.setAttribute('aria-pressed',false);b.onclick=()=>{on.has(o)?on.delete(o):on.add(o);b.className=on.has(o)?'on':'';b.setAttribute('aria-pressed',on.has(o));q.disabled=on.size!=need;q.textContent=`Controleer (${on.size} van ${need})`}});const q=el('button',p,{className:'go',id:'check',disabled:true,textContent:`Controleer (0 van ${need})`});
+  q.onclick=()=>{const w=[...on].filter(o=>!o[0]).length;if(w){miss();feedback(0,`${w} van je keuzes ${w>1?'kloppen':'klopt'} niet`,n.no)}else{q.remove();d.querySelectorAll('button').forEach(b=>b.disabled=true);feedback(1,'Volledig juist',n.ok,1)}}}
+ if(n.type=='tempo')tempo(n);if(n.type=='blow')blow(n);if(n.type=='look')look();if(n.type=='sort')sort(n)}
+let AC=null;const beep=()=>{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=760;g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.07);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.08)};
+let timer=0;
+function tempo(n){const p=$('#panel');let T=[],tries=0,sound=0;clearInterval(timer);
+ p.insertAdjacentHTML('beforeend',`<div id="clock">0 van ${n.num}</div>${n.solo?'':'<div id="gauge" aria-hidden="true"><div class="z"></div><span style="left:6px">Te traag</span><span style="left:40%;width:20%;text-align:center">Goed</span><span style="right:6px">Te snel</span><div class="m" id="mk"></div></div>'}<p id="say" style="min-height:26px;margin:10px 0 0">${n.solo?'Start wanneer je klaar bent.':'<i id="beat"></i>Volg het rode blokje: 110 per minuut.'}</p><button id="hold">Druk</button>${n.solo?'':'<button class="link" id="snd" style="margin-left:0" aria-pressed="false">Zet het geluid van de maat aan</button><br>'}<button class="link" id="skip" style="margin:0">Kun je niet snel tikken? Sla deze oefening over.</button>`);
+ const h=$('#hold'),say=t=>{if(n.solo)return;const e=$('#say');e.lastChild.textContent=t};
+ if(!n.solo){timer=setInterval(()=>{const b=$('#beat');if(!b||ok)return clearInterval(timer);b.className='on';if(sound)beep();setTimeout(()=>b.className='',150)},60000/110);
+  $('#snd').onclick=()=>{sound=!sound;try{AC??=new AudioContext();AC.resume()}catch{}$('#snd').textContent=sound?'Zet het geluid van de maat uit':'Zet het geluid van de maat aan';$('#snd').setAttribute('aria-pressed',sound)}}
+ const bpm=a=>a.length<2?0:60000*(a.length-1)/(a[a.length-1]-a[0]);
+ const stop=()=>{clearInterval(timer);removeEventListener('keydown',key2);$('#skip')?.remove();$('#snd')?.remove();h.remove()};
+ const tap=()=>{if(ok||h.disabled)return;const t=performance.now();T.push(t);$('.fb')?.remove();press(1);setTimeout(()=>press(0),170);h.className='on';setTimeout(()=>h.className='',110);$('#clock').textContent=`${T.length} van ${n.num}`;
+  const v=bpm(T.slice(-6));if(!n.solo&&T.length>2){$('#mk').style.left=Math.max(1,Math.min(99,(v-60)))+'%';say(v<100?'Iets sneller.':v>120?'Iets trager.':'Goed tempo, houd dit vast.')}
+  if(T.length==n.num){const m=Math.round(bpm(T));T=[];tries++;
+   if(m>=100&&m<=120){stop();feedback(1,`${m} per minuut`,`Je bleef gemiddeld tussen 100 en 120 per minuut. Onthoud dit ritme voor op de pop. Diepte en volledig terugveren kun je alleen daar oefenen.`,1)}
+   else{if(tries==1)miss();const s=m<100?`Gemiddeld ${m} per minuut is te traag. Er gaat dan te weinig bloed rond.`:`Gemiddeld ${m} per minuut is te snel. Het hart krijgt dan geen tijd om zich te vullen.`;
+    if(tries>2){stop();feedback(0,'Oefen dit verder op de pop',s+' Je mag verder.',1)}else{h.disabled=true;setTimeout(()=>h.disabled=false,900);$('#clock').textContent=`0 van ${n.num}`;feedback(0,'Probeer het nog eens',s)}}}};
+ const key2=e=>{if(!h.isConnected)return removeEventListener('keydown',key2);if(e.key==' '&&!e.repeat&&!['snd','skip'].includes(document.activeElement?.id)&&document.activeElement?.tagName!='TEXTAREA'){e.preventDefault();tap()}else if(e.key==' '&&e.repeat)e.preventDefault()};
+ addEventListener('keydown',key2);h.onpointerdown=e=>{e.preventDefault();tap()};h.onkeydown=e=>{if(e.key=='Enter'&&!e.repeat){e.preventDefault();tap()}};h.onclick=e=>{if(e.detail==0&&e.pointerType=='')tap()};h.onkeyup=e=>{if(e.key==' ')e.preventDefault()};h.oncontextmenu=e=>e.preventDefault();
+ $('#skip').onclick=()=>{miss();stop();feedback(0,'Overgeslagen',`Onthoud: ${n.num} compressies aan 100 tot 120 per minuut. Oefen het ritme in de les op de pop.`,1)}}
+function blow(n){const p=$('#panel');let k=0,bad=0,on=0,t0=0;
+ p.insertAdjacentHTML('beforeend',`<div id="clock">0 van ${n.num}</div><div class="bar"><i id="fill"></i></div><p id="say" style="min-height:26px;margin:10px 0 0">De balk is vol na 1 seconde.</p><button id="hold">Houd ingedrukt om te beademen</button>`);const h=$('#hold');
+ const f=t=>{const s=(t-t0)/1000,v=Math.min(1,s);chest(1+.24*v);$('#air')?.setAttribute('opacity',.9);$('#fill').style.width=v*100+'%';if(s>1.8)return up();$('#say').textContent=v<.7?'De borstkas komt omhoog.':'Laat los.';raf=requestAnimationFrame(f)};
+ const down=()=>{if(on||ok)return;on=1;t0=performance.now();h.className='on';$('.fb')?.remove();raf=requestAnimationFrame(f)};
+ const up=()=>{if(!on)return;on=0;cancelAnimationFrame(raf);const s=(performance.now()-t0)/1000;chest(1);$('#air')?.setAttribute('opacity',0);$('#fill').style.width=0;h.className='';
+  if(s<.65||s>1.6){bad++;if(bad==2)miss();$('#say').textContent=s<.65?'Te kort. De borstkas kwam niet genoeg omhoog. Deze telt niet mee.':'Te lang. Zo komt er lucht in de maag. Deze telt niet mee.'}
+  else{k++;$('#clock').textContent=`${k} van ${n.num}`;$('#say').textContent='Goed. De borstkas zakt weer.';if(k==n.num){h.remove();feedback(1,'Goed beademd',n.num==5?'Dit zijn de 5 eerste beademingen. Daarna start je met 15 compressies.':'Verlies geen tijd en ga meteen weer verder met compressies.',1)}}};
+ h.onpointerdown=e=>{e.preventDefault();h.focus({preventScroll:true});try{h.setPointerCapture(e.pointerId)}catch{}down()};h.onpointerup=h.onpointercancel=h.onblur=up;h.oncontextmenu=e=>e.preventDefault();
+ h.onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)down()}};h.onkeyup=e=>{if(e.key==' '||e.key=='Enter')up()}}
+function look(){const p=$('#panel');p.insertAdjacentHTML('beforeend','<div id="clock">10</div><div class="bar"><i id="fill"></i></div><p id="say" style="min-height:48px;margin:10px 0 0"></p><button class="go" id="run" style="margin-top:0">Start de controle</button>');const d=box();d.hidden=true;
+ [['Nee, dit is geen normale ademhaling',1],['Ja, hij ademt nog',0],['Ik twijfel en wacht nog even',2]].forEach(([t,v],k)=>{const b=btn(d,t,'o'+k);b.onclick=()=>{if(v==1){cancelAnimationFrame(raf);b.className='ok';d.querySelectorAll('button').forEach(e=>e.disabled=true);$('#run').hidden=true;feedback(1,'Dit is gasping','Paul hapt naar lucht, maar er is geen luchtstroom. Dat komt vaak voor in de eerste minuten na een circulatiestilstand. Soms bewegen ook armen of benen. Je start met reanimeren.',1)}else{miss();b.className='no';b.disabled=true;feedback(0,'Kijk en voel nog eens',v?'Wachten kost tijd. Bij twijfel handel je alsof iemand niet normaal ademt.':'Hij maakt wel een geluid, maar voelde je lucht tegen je wang? En hoe vaak kwam zijn borstkas echt omhoog?')}}});
+ $('#run').onclick=()=>{cancelAnimationFrame(raf);$('#run').hidden=true;$('#run').textContent='Controleer opnieuw';d.hidden=false;const t0=performance.now();let last='';const f=t=>{const s=(t-t0)/1000;if(!$('#chest'))return;const g=[1.2,6.8].map(a=>s>a&&s<a+.7?Math.sin((s-a)/.7*Math.PI):0).reduce((a,b)=>a+b);chest(1+.07*g);$('#mouth')?.setAttribute('d',g>.1?'M194 212q10 -14 22 -4q4 12 -8 14q-12 2 -14 -10z':'M200 212l14 2');$('#clock').textContent=Math.max(0,Math.ceil(10-s));$('#fill').style.width=Math.min(100,s*10)+'%';const m=g>.1?'Hij hapt luidruchtig naar lucht. Je voelt geen luchtstroom.':s>2?'Stil. De borstkas beweegt niet.':'';if(m!=last)$('#say').textContent=last=m;if(s<10)raf=requestAnimationFrame(f);else{$('#say').textContent='De 10 seconden zijn om. Beslis nu.';$('#run').hidden=false}};raf=requestAnimationFrame(f)}}
+function sort(n){const p=$('#panel'),area=el('div',p,{});let wrong=0;
+ const show=()=>{draw();const it=n.it[sortI];area.innerHTML=`<div class="item">${it[0]}</div><p style="margin-top:8px">${sortI+1} van ${n.it.length}</p>`;const d=el('div',area,{className:'opts two'});$('.fb')?.remove();
+  n.opt.forEach((o,k)=>{const b=btn(d,o,'o'+k);b.onclick=()=>{if(k==it[1]){b.className='ok';d.querySelectorAll('button').forEach(e=>e.disabled=true);if(sortI==n.it.length-1)feedback(1,n.opt[k],it[2],1);else{feedback(1,n.opt[k],it[2]);const nx=el('button',area,{className:'go',id:'nx',textContent:'Volgende'});$('.fb').after(nx);nx.onclick=()=>{nx.remove();sortI++;show()};nx.focus({preventScroll:true});nx.scrollIntoView({block:'nearest'})}}
+   else{miss();(S.bad[key()]??=[]).includes(sortI)||S.bad[key()].push(sortI);b.className='no';b.disabled=true;feedback(0,'Niet deze',S.i==0?'Denk aan de grootte van het lichaam en aan wat iemand het eerst nodig heeft.':'De elektrode moet goed kleven en vrij op de huid zitten.')}}})};show()}
+function end(){const c={m:[0,0],t:[0,0],a:[0,0]},rev=[],L={m:'Vier stappen',t:'Drukken en beademen',a:'AED gebruiken'};
+ C.forEach(k=>k.q.forEach((n,j)=>{const id=k.id+j;if(!S.seen[id])return;c[n.cat][1]++;S.miss[id]?rev.push([n,id,k]):c[n.cat][0]++}));
+ const sol=(n,id)=>n.type=='choice'?n.o[0][0]+' '+n.o[0][1]:n.type=='order'?n.o.map((o,k)=>k+1+'. '+o).join('. ')+'.':n.type=='sort'?(S.bad[id]||[]).map(k=>n.it[k][0]+' '+n.opt[n.it[k][1]]+'.').join(' '):n.type=='multi'?n.o.filter(o=>o[0]).map(o=>o[1]).join(', ')+'.':n.type=='spots'?n.ok:n.type=='tempo'?`${n.num} compressies aan 100 tot 120 per minuut.`:n.type=='blow'?'Blaas rustig, ongeveer 1 seconde, tot de borstkas omhoogkomt.':'Af en toe luidruchtig naar lucht happen zonder luchtstroom is gasping. Dat is geen normale ademhaling.';
+ const done=C.filter(k=>S.done[k.id]).length;
+ $('#panel').innerHTML=`<h2>Jouw resultaat</h2><p>Dit had je van de eerste keer juist in de ${done} casussen die je afrondde. Het zijn geen examenpunten. Op het examen moet je voor de casus reanimatie slagen om voor het hele vak te kunnen slagen.</p><div class="res">${Object.keys(c).map(k=>`<div><strong>${c[k][0]}/${c[k][1]}</strong>${L[k]}</div>`).join('')}</div>
+ ${rev.length?`<h3>Herhaal dit nog eens</h3><ul class="rev">${rev.map(([n,id,k])=>`<li><b>${n.name}</b>${sol(n,id)}</li>`).join('')}</ul>`:'<p><b>Alles van de eerste keer juist.</b> Doe het nu volledig op een pop, zonder pauzes.</p>'}
+ <h3>Denk even na</h3><p><label for="refl">Welke techniek wil jij in de les zeker nog oefenen, en waarom?</label></p><textarea id="refl"></textarea><button class="go" id="copy">Kopieer mijn resultaat</button> <button class="go" id="back">Terug naar de casussen</button><button class="link" id="again">Wis alles en begin opnieuw</button><p id="msg" role="status" style="margin-top:12px"></p>`;
+ $('#refl').value=S.refl;$('#refl').oninput=e=>{S.refl=e.target.value;store()};$('#back').onclick=()=>hub();$('#again').onclick=()=>{S=fresh();store();hub();scrollTo(0,0)};
+ $('#copy').onclick=async()=>{const t=`Reanimatie op de sportdag\nCasussen afgerond: ${done} van ${C.length}\n${Object.keys(c).map(k=>`${L[k]}: ${c[k][0]} van ${c[k][1]}`).join('\n')}\nTe herhalen: ${rev.map(r=>r[0].name).join(', ')||'niets'}\nMijn reflectie: ${S.refl.trim()||'nog niet ingevuld'}`;try{await navigator.clipboard.writeText(t);$('#msg').textContent='Gekopieerd. Plak het in Canvas of in je notities.'}catch{$('#msg').style.whiteSpace='pre-line';$('#msg').textContent=t}};scrollTo(0,0)}
+const boot=d=>{try{d??=JSON.parse(localStorage.getItem('kdg-reanimatie'))}catch{}if(d){S={...fresh(),...d};if(S.c&&!node()){S.c=null;S.i=0}}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

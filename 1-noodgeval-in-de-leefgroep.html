@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noodgeval in de leefgroep</title>
+<meta name="claude:search" content="Een serious game in het Nederlands over eerste hulp, voor studenten Orthopedagogie. Je loopt stage in een leefgroep en vindt bewoner Noor op de keukenvloer. Je zoekt gevaren in een getekende keuken, controleert de ademhaling, laat 112 bellen en ontdekt zo de vier stappen en zes principes van eerste hulp. Zwart-wit met rood en lichtblauw. Ook te vinden als EHBO-spel, scenario of simulatie.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--r:#ff645a;--b:#8cc8d2;--k:#000;--g:#e6e6e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#000;font:16px/1.5 'Open Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,'Century Gothic',sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:0}
+:focus-visible{outline:4px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#000;color:#fff;padding:14px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+header h1{font-size:20px;font-weight:800;margin-right:auto}
+#steps{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex:1 1 420px;max-width:680px}
+#steps li{flex:1;background:#282828;color:#fff;padding:6px 10px;font-size:14px;font-weight:600}
+#steps li.now{background:var(--r);color:#000}
+#steps li.done{background:#fff;color:#000}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+#stage{background:var(--b);position:relative}
+#stage svg{display:block;width:100%;height:auto;max-height:64vh}
+#panel{padding:22px max(16px,3vw) 28px}
+#panel h2{font-size:clamp(23px,3vw,30px);font-weight:800;margin-bottom:10px}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}#stage{display:grid;align-items:end;overflow:hidden}#stage svg{max-height:none;overflow:visible}#panel{min-height:600px}}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts button{text-align:left;background:#fff;border:2px solid #000;padding:12px 14px}
+.opts button:hover:not(:disabled){background:var(--b)}
+.opts button.no{background:var(--g);text-decoration:line-through;cursor:default}
+.opts button.ok,.opts button.on{background:#000;color:#fff}
+.opts button.on:hover{background:#282828!important}
+.fb{padding:14px 16px;margin-top:16px;background:var(--r);color:#000}
+.fb.good{background:#000;color:#fff}
+.fb b{display:block;font-family:Nunito,sans-serif;font-size:18px;margin-bottom:4px}
+.fb p{margin:0}
+.go{background:var(--r);color:#000;border:0;padding:12px 24px;font-weight:700;margin-top:16px}
+.go:hover:not(:disabled){background:#000;color:#fff}
+.go:disabled{background:var(--g);cursor:default}
+.hot{cursor:pointer}.hot rect{fill:transparent}
+.hot:hover rect,.hot:focus-visible rect{fill:rgba(255,255,255,.35);stroke:#000;stroke-width:3}
+.hot:focus-visible{outline:none;box-shadow:none}
+.found{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.found li{border-left:12px solid #000;padding:4px 10px;background:var(--g)}
+#clock{font:800 44px/1 Nunito,sans-serif;margin:12px 0 4px}
+.bar{height:14px;background:var(--g)}.bar i{display:block;height:100%;width:0;background:#000}
+</style>
+<header>
+  <h1>Noodgeval in de leefgroep</h1>
+  <ol id="steps"></ol>
+</header>
+<main>
+  <div id="stage"></div>
+  <section id="panel" aria-live="polite"></section>
+</main>
+<style>
+#prin{background:var(--g);padding:20px max(16px,3vw) 24px}
+#prin h2{font-size:19px;font-weight:800;margin-bottom:12px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+#tiles li{background:#fff;padding:10px 12px;min-height:66px;font-size:15px;font-weight:600;display:flex;align-items:center}
+#tiles li.got{background:#000;color:#fff}
+footer{padding:16px max(16px,3vw) 32px;font-size:14px}
+footer p{max-width:90ch}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0 18px}
+.res div{background:var(--b);padding:12px 14px}.res strong{display:block;font:800 34px/1 Nunito,sans-serif}
+.rev{padding:0;margin:8px 0 16px;list-style:none}.rev li{border-top:1px solid #000;padding:10px 0}
+.rev b{display:block}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;border:2px solid #000;padding:10px;border-radius:0;background:#fff;color:#000}
+</style>
+<section id="prin"><h2>De zes principes van eerste hulp: ontdek ze tijdens het spel</h2><ul id="tiles"></ul></section>
+<footer>
+  <p>Oefenspel voor Zorgvaardigheden, bachelor Orthopedagogie, KdG Hogeschool. Personen en plaatsen zijn verzonnen. Speel het als voorbereiding op de les of achteraf als herhaling. Het vervangt het oefenen van de technieken in de les niet. Bel bij een echt noodgeval 112.</p>
+  <p>Inhoud gebaseerd op publicaties van Rode Kruis-Vlaanderen: <a href="https://www.cebap.org/storage/cebap/rkv-help-richtlijntekst-update2021.pdf">richtlijntekst Help! Eerste hulp voor iedereen</a>, <a href="https://www.rodekruis.be/storage/local/tervuren/eerste-hulp-les-1-principes-van-eerste-hulp-els-1.pdf">les 1: principes</a> en <a href="https://www.rodekruis.be/storage/local/tervuren/eerste-hulp-les-2-3-stappen-in-eh-1.pdf">les 2 en 3: vier stappen</a>. Dit is geen uitgave van het Rode Kruis.</p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STEPS=['Veiligheid','Toestand','Alarmeren','Verder helpen'];
+const PR=['Blijf rustig in een noodsituatie','Vermijd besmetting','Handel als eerstehulpverlener','Zorg voor het comfort van het slachtoffer','Verleen psychosociale eerste hulp','Houd rekening met emotionele reacties nadien'];
+
+/* INHOUD. cat: s = vier stappen, p = principes, w = waarom. Eerste optie is telkens de juiste, het spel schudt ze. */
+const N=[
+{type:'info',t:'Dinsdag, 17.40 u.',x:['Je loopt stage in leefgroep De Linde. Terwijl je de tafel dekt, hoor je in de keuken glas breken.','Bram, een van de bewoners, roept: “Kom snel, Noor doet raar.”'],btn:'Naar de keuken'},
+{type:'choice',cat:'p',p:0,name:'Rustig blijven',t:'Je hart klopt in je keel',x:['Noor ligt op de grond. Bram staat te trillen. Wat doe je eerst?'],o:[
+ ['Ik adem diep in en uit en kijk dan goed rond.','Stress is normaal. Door eerst te ademen, krijg je je emoties onder controle en handel je doordacht.'],
+ ['Ik loop meteen naar Noor om haar te helpen.','Je trapt bijna in het glas. Wie in een reflex handelt, ziet de gevaren niet. Neem eerst een ademteug.'],
+ ['Ik loop terug om mijn stagementor te zoeken.','Nu is Noor alleen met een bange medebewoner. Hulp roepen komt straks, vanuit de keuken. Word eerst zelf rustig.']]},
+{type:'spots',cat:'s',step:0,name:'Gevaren herkennen',t:'Is het hier veilig?',x:['Denk aan jezelf, aan Noor en aan de omstaanders. Klik in de keuken op de drie gevaren.']},
+{type:'choice',cat:'w',step:0,name:'Waarom eerst veiligheid',t:'Waarom kijk je eerst naar de veiligheid?',x:['Noor ligt daar, en toch zorgde je eerst voor het vuur, het glas en Bram.'],o:[
+ ['Als ik zelf gewond raak, kan ik niemand meer helpen.','Je eigen veiligheid komt eerst. Anders zijn er straks twee slachtoffers en geen hulpverlener.'],
+ ['Als er schade is, moet ik die later kunnen verklaren.','Schade is nu niet belangrijk. Het gaat om de veiligheid van jezelf, het slachtoffer en de omstaanders.'],
+ ['Als het opgeruimd is, kan de ambulance sneller werken.','Dat is handig, maar niet de reden. Wat gebeurt er met Noor als jij je zwaar verwondt?']]},
+{type:'order',cat:'s',step:1,name:'Volgorde bij het beoordelen',t:'Hoe is Noor eraan toe?',x:['Bram vertelt: “Ze werd bleek en ging zelf zitten. Toen gleed ze op haar rug. Ze heeft haar hoofd niet gestoten.”','Klik de handelingen aan in de juiste volgorde. Noor zal niet reageren.'],o:['Zachtjes aan haar schouders schudden en luid vragen: “Noor, gaat het?”','Luid om hulp roepen','Haar hoofd achterover kantelen en haar kin omhoog tillen','Kijken, luisteren en voelen of ze normaal ademt'],
+ ok:'Noor reageert niet: ze is bewusteloos. Je roept om hulp en opent de luchtweg. Pas dan kun je de ademhaling goed controleren.',
+ hint:['Je weet nog niet of Noor bij bewustzijn is. Spreek haar eerst aan.','Noor reageert niet. Zorg dat je er niet alleen voor staat.','Haar tong kan de luchtweg afsluiten. Maak die eerst vrij.']},
+{type:'breath',cat:'s',step:1,name:'Ademhaling controleren',t:'Ademt Noor normaal?',x:['Je buigt over Noor en houdt haar luchtweg open. Kijk naar haar borstkas, luister aan haar mond en neus en voel met je wang. Je krijgt maximaal 10 seconden.']},
+{type:'choice',cat:'w',step:1,name:'Waarom tot 10 seconden',t:'Waarom neem je daar tot 10 seconden voor?',x:['In een noodgeval lijkt 10 seconden lang.'],o:[
+ ['Iemand die bewusteloos is, ademt soms erg traag.','Kijk je te kort, dan zit je misschien net tussen twee ademhalingen. Langer dan 10 seconden wachten doe je niet, want zonder normale ademhaling moet je meteen reanimeren.'],
+ ['Zo kan ik tegelijk haar hartslag in de hals zoeken.','De hartslag hoef je niet te controleren. Je beoordeelt het bewustzijn en de ademhaling.'],
+ ['Zo krijgt ze de tijd om vanzelf wakker te worden.','Daar wacht je niet op. Denk aan hoe snel of traag iemand kan ademen.']]},
+{type:'choice',cat:'s',step:2,name:'Hulp inschakelen',t:'Je collega Yasmina komt binnen',x:['Ze hoorde je roepen. Noor is bewusteloos en ademt normaal. Wat zeg je?'],o:[
+ ['“Yasmina, bel jij 112 op luidspreker? Breng ook de AED mee als die er is en kom meteen terug.”','Je spreekt één persoon aan met een duidelijke opdracht. Jij blijft bij Noor. Via de luidspreker kan de operator jullie begeleiden.'],
+ ['“Noor is niet goed geworden. Kan er iemand bellen? Dan blijf ik hier wel even bij haar zitten.”','Yasmina kijkt naar Bram, Bram kijkt naar Yasmina. Niemand belt. Spreek één persoon aan en zeg welk nummer.'],
+ ['“Noor ademt gelukkig nog. Bel jij de huisarts? Vraag of die straks na zijn ronde langskomt.”','Noor is bewusteloos. Ook als ze normaal ademt, is dat altijd een reden om 112 te bellen.']]},
+{type:'multi',cat:'s',step:2,name:'Melding aan 112',t:'Wat moet de operator van 112 weten?',x:['Yasmina heeft de operator aan de lijn en kijkt naar jou. Kies de vijf dingen die ze moet doorgeven of doen.'],o:[
+ [1,'Waar jullie precies zijn'],[1,'Wat er gebeurd is'],[1,'Hoeveel slachtoffers er zijn'],[1,'Dat Noor bewusteloos is en normaal ademt'],[1,'Aan de lijn blijven tot de operator zegt dat het mag stoppen'],
+ [0,'Welke ziekte jij denkt dat Noor heeft'],[0,'De volledige voorgeschiedenis uit haar dossier'],[0,'Ophangen zodra het adres is doorgegeven']],
+ ok:'Waar, wat, hoeveel slachtoffers en in welke toestand. Meld ook gevaren als die er nog zijn. De operator stelt zelf bijkomende vragen.',
+ no:'Nog niet helemaal. Geef door wat je ziet en weet, geen eigen diagnose. De operator bepaalt wanneer het gesprek stopt.'},
+{type:'choice',cat:'s',step:3,name:'Juiste houding',t:'112 is onderweg. Hoe leg je Noor?',x:['Ze is bewusteloos en ademt normaal. Je vermoedt geen wervelletsel, want ze is niet gevallen.'],o:[
+ ['Ik leg haar op haar zij, in stabiele zijligging.','Dat klopt voor iemand die bewusteloos is en normaal ademt, zolang je geen wervelletsel vermoedt. De techniek oefen je in de les.'],
+ ['Ik laat haar liggen en leg haar benen omhoog.','Op haar rug kan haar luchtweg dichtvallen. Zoek een houding waarin die open blijft.'],
+ ['Ik zet haar rechtop met haar rug tegen de kast.','Haar hoofd zakt voorover en ze ademt moeilijker. Iemand die bewusteloos is, zet je niet rechtop.']]},
+{type:'choice',cat:'w',step:3,name:'Waarom stabiele zijligging',t:'Waarom net die houding?',x:['Op het examen licht je voor een zeer goed ook toe waarom je iets doet.'],o:[
+ ['Haar luchtweg blijft open en braaksel kan weglopen.','Iemand die bewusteloos is, kan niet slikken of hoesten zoals anders. In zijligging zakt de tong niet naar achteren en stikt Noor niet in haar braaksel.'],
+ ['Haar bloed stroomt zo sneller terug naar haar hoofd.','Dat is niet het doel. Denk aan wat levensgevaarlijk is voor iemand die niet meer kan slikken of hoesten.'],
+ ['Haar rug wordt minder belast op de harde vloer.','Comfort telt ook, maar hier gaat het om iets dringenders: vrij kunnen ademen.']]},
+{type:'choice',cat:'p',p:1,step:3,name:'Besmetting vermijden',t:'Er zit bloed op Noors hand',x:['Ze heeft een kleine snijwonde door het glas. De verbanddoos staat naast je. Wat doe je?'],o:[
+ ['Ik trek wegwerphandschoenen aan en dek de wonde af.','Zo bescherm je jezelf en Noor. Was ook je handen voor en na de verzorging als dat kan.'],
+ ['Ik druk de wonde snel dicht met mijn blote hand.','Nu heb je haar bloed op je huid, en jouw bacteriën zitten in haar wonde. De handschoenen lagen naast je.'],
+ ['Ik neem de keukenhanddoek en veeg het bloed weg.','Die handdoek is niet proper en je handen zijn onbeschermd. Kijk wat er in de verbanddoos zit.']]},
+{type:'choice',cat:'p',p:3,step:3,name:'Comfort',t:'De keukenvloer is koud',x:['Noors armen voelen fris aan. Yasmina heeft de gsm op luidspreker naast je gelegd. Wat doe je?'],o:[
+ ['Ik leg een deken over haar en geef haar niets te drinken.','Je beschermt Noor tegen de kou. Eten of drinken geef je niet, want ze kan zich verslikken.'],
+ ['Ik geef haar een slokje suikerwater om bij te komen.','Gevaarlijk: Noor is bewusteloos en kan niet slikken. Het water komt in haar luchtwegen terecht.'],
+ ['Ik draag haar met Yasmina naar de zetel in de living.','De keuken is nu veilig. Haar verplaatsen is niet nodig en kan haar luchtweg in gevaar brengen.']]},
+{type:'choice',cat:'p',p:2,step:3,name:'Handelen als eerstehulpverlener',t:'Yasmina wil nog iets doen',x:['Ze zegt: “In de kast ligt medicatie van een bewoner die ook soms wegzakt. Zullen we Noor daar iets van geven?”'],o:[
+ ['“Nee, we doen alleen wat we kennen. We vragen raad aan 112.”','Je doet alleen dingen waarvan je zeker bent dat ze helpen. Medicatie van iemand anders geven kan de toestand verergeren.'],
+ ['“Goed idee, maar geef haar dan wel een halve dosis.”','Ook een halve dosis van andermans medicatie kan Noor schaden. En ze kan niet slikken.'],
+ ['“Geen idee, doe jij maar wat volgens jou het beste is.”','Zo schuif je de beslissing door. Twijfel je, dan is er iemand aan de lijn die het wel weet.']]},
+{type:'choice',cat:'p',p:4,step:3,name:'Psychosociale hulp',t:'Bram begint te huilen',x:['Hij vraagt: “Gaat Noor dood? Had ik haar moeten vasthouden?”'],o:[
+ ['“Je bent geschrokken. Je hebt goed om hulp geroepen. De ambulance komt. Wacht jij met Yasmina aan de deur?”','Je erkent wat hij voelt, geeft eerlijke informatie en een haalbare taak. Omstaanders horen ook bij psychosociale eerste hulp.'],
+ ['“Maak je geen zorgen, Bram. Met Noor komt alles zeker goed. Ga maar rustig televisiekijken in de living.”','Dat kun je niet beloven. Klopt het niet, dan ben je zijn vertrouwen kwijt. Wees eerlijk over wat je wel weet.'],
+ ['“Niet nu, Bram. Je ziet toch dat ik bezig ben met Noor. Ga naar je kamer tot ik klaar ben en je kom halen.”','Bram blijft alleen met zijn angst en schuldgevoel. Een korte, warme zin en een taak kosten je weinig tijd.']]},
+{type:'choice',cat:'s',step:3,name:'Blijven opvolgen',t:'Je wacht op de ambulance',x:['Noor ligt stabiel op haar zij onder de deken. Wat doe je intussen?'],o:[
+ ['Ik controleer elke minuut haar bewustzijn en ademhaling.','Ademt ze niet meer normaal, dan leg je haar op haar rug en start je met reanimeren. Als de ambulance er is, vertel je wat er gebeurde, wat je zag en wat je deed.'],
+ ['Ik wacht rustig af, want zo ligt ze veilig genoeg.','Haar toestand kan snel veranderen. Wat als ze stopt met ademen terwijl niemand kijkt?'],
+ ['Ik ruim intussen de keuken op en kijk om het kwartier.','Een kwartier is veel te lang. Als haar ademhaling stopt, telt elke minuut.']]},
+{type:'choice',cat:'p',p:5,name:'Emotionele reacties nadien',t:'Die avond thuis',x:['Noor is in het ziekenhuis en is weer wakker. Jij ligt wakker en denkt: had ik sneller moeten zijn? Wat doe je?'],o:[
+ ['Ik praat erover met Yasmina en mijn stagementor.','Zulke reacties zijn normaal, ook als je goed handelde. Praten helpt. Vraag ook hoe het gaat met Bram en de andere bewoners.'],
+ ['Ik zwijg erover, want dit hoort nu eenmaal bij de job.','Als je het wegduwt, kan het blijven knagen. Hulp vragen is ook professioneel handelen.'],
+ ['Ik vertel alles over Noor in de chat van mijn klas.','Je wilt je verhaal kwijt, dat is logisch. Maar hiermee schend je het beroepsgeheim. Zoek iemand van het team.']]},
+{type:'multi',cat:'p',recall:1,name:'De zes principes kennen',t:'Welke zes principes paste je toe?',x:['De tegels onderaan zijn even leeg. Kies de zes principes van eerste hulp.'],o:[...PR.map(p=>[1,p]),[0,'Stel zo snel mogelijk een diagnose'],[0,'Verplaats het slachtoffer altijd naar een rustige plek'],[0,'Geef het slachtoffer iets te drinken']],
+ ok:'Je kent ze alle zes. Op het examen gelden ze bij elke casus eerste hulp.',no:'Er klopt nog iets niet. Denk terug aan wat je bij Noor deed en aan wat je net niet deed.'},
+{type:'end'}];
+const SCORED=N.map((n,i)=>n.cat?i:-1).filter(i=>i>=0);
+const fresh=()=>({i:0,miss:{},sp:[],got:[]});
+let S=fresh(),raf=0;
+
+/* TEKENING */
+const skin='#c98f6b',skin2='#e8bd9b',dark='#6f452f';
+const noor=side=>side?`<g transform="translate(0,6)"><path d="M300 372q60 -34 110 -8l64 24q10 12 -6 14l-80 -14z" fill="#282828"/><path d="M396 366l44 -34 16 12 -26 44z" fill="#000"/><rect x="216" y="328" width="110" height="56" rx="26" fill="var(--r)"/><path d="M236 344l-34 44" stroke="${skin}" stroke-width="15" stroke-linecap="round"/><circle cx="196" cy="358" r="26" fill="${skin}"/><path d="M172 368a27 27 0 0 1 46 -30l-12 4q-20 2 -22 22z" fill="#000"/><path d="M186 364q4 3 8 0" stroke="#000" stroke-width="2.5" fill="none"/><path d="M180 372l8 4" stroke="#000" stroke-width="2.5"/></g>`
+:`<g><rect x="316" y="354" width="124" height="20" rx="10" fill="#000"/><rect x="310" y="364" width="136" height="21" rx="10" fill="#282828"/><path d="M436 384v-34q12 -6 16 4v30z" fill="#fff" stroke="#000" stroke-width="2"/><rect x="222" y="338" width="112" height="47" rx="22" fill="var(--r)"/><path d="M246 366q34 14 62 14" stroke="${skin}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="202" cy="360" r="25" fill="${skin}"/><path d="M178 372q-14 -20 4 -34q10 -4 14 -2q-6 20 -6 48q-8 -2 -12 -12z" fill="#000"/><path d="M204 348q4 -3 7 0" stroke="#000" stroke-width="2.5" fill="none"/><path d="M218 352l6 4" stroke="#000" stroke-width="2"/></g>`;
+const person=(o)=>`<g transform="translate(${o.x},${o.y})"><rect x="-19" y="92" width="16" height="66" fill="${o.leg}"/><rect x="3" y="92" width="16" height="66" fill="${o.leg}"/><path d="M-21 158h18v9h-24q0 -7 6 -9zM3 158h18q6 2 6 9h-24z" fill="${o.foot}"/><path d="M-27 46q27 -14 54 0l-4 54h-46z" fill="${o.top}"/>${o.arms}<rect x="-7" y="28" width="14" height="16" fill="${o.skin}"/><circle cy="14" r="21" fill="${o.skin}"/>${o.hair}<circle cx="-7" cy="15" r="2.4"/><circle cx="7" cy="15" r="2.4"/><path d="${o.mouth}" stroke="#000" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+function kitchen(){
+ const i=S.i,fire=!S.sp.includes('pan')&&i<=2,glass=!S.sp.includes('glas')&&i<=2,bramBack=S.sp.includes('bram')||i>2;
+ const side=i>9||(i==9&&S.ok),blanket=i>12||(i==12&&S.ok),yas=i>=7&&i<16,bramGone=i>14||(i==14&&S.ok),plaster=i>11||(i==11&&S.ok);
+ const evening=i>=16;
+ return `<svg viewBox="0 0 720 420" role="group" aria-label="Keuken van de leefgroep${evening?'':'. Noor ligt op de grond'}">
+<rect width="720" height="420" fill="var(--b)"/><rect y="300" width="720" height="120" fill="#fff"/>
+${[0,1,2,3,4,5,6,7,8].map(k=>`<path d="M${k*90-40} 420l40 -120h45l-40 120z" fill="#e6e6e6"/>`).join('')}<rect y="296" width="720" height="6" fill="#000"/>
+<rect x="22" y="88" width="104" height="212" fill="#000"/><rect x="32" y="98" width="84" height="202" fill="#282828"/>
+<rect x="158" y="62" width="112" height="98" fill="#fff"/><rect x="166" y="70" width="96" height="82" fill="${evening?'#282828':'#e6f0f0'}"/>${evening?'<circle cx="236" cy="92" r="11" fill="#fff"/>':'<path d="M166 152v-24q22 -18 44 -4q24 -20 52 2v26z" fill="#b9d9de"/>'}<path d="M214 70v82M166 111h96" stroke="#fff" stroke-width="6"/>
+<circle cx="332" cy="82" r="24" fill="#fff" stroke="#000" stroke-width="5"/><path d="M332 82l${evening?'-6 -12':'11 9'}M332 82l${evening?'2 -17':'-14 -8'}" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+<path d="M408 -500h64v550l26 34h-116l26 -34z" fill="#282828"/><rect x="382" y="84" width="116" height="10" fill="#000"/>
+<rect x="290" y="198" width="270" height="100" fill="#fff"/><rect x="282" y="188" width="286" height="13" fill="#000"/><path d="M380 201v97M500 201v97" stroke="#000" stroke-width="3"/><rect x="392" y="214" width="96" height="70" fill="#282828"/><rect x="402" y="232" width="76" height="40" fill="${fire?'var(--r)':'#000'}"/><path d="M360 224v18M520 224v18" stroke="#000" stroke-width="5"/>
+<path d="M306 188v-22h30v22z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M321 166q-22 -6 -20 -32q20 6 20 32q-4 -30 16 -38q8 22 -16 38" fill="#282828"/>
+<rect x="582" y="96" width="92" height="202" fill="#fff" stroke="#000" stroke-width="4"/><path d="M582 166h92M596 130v22M596 182v34" stroke="#000" stroke-width="4"/><rect x="628" y="116" width="26" height="30" fill="var(--r)"/>
+<path d="M404 170h72v14q0 6 -8 6h-56q-8 0 -8 -6z" fill="#000"/><path d="M476 174h40" stroke="#000" stroke-width="7" stroke-linecap="round"/>
+${fire?'<path d="M414 168q-6 -22 10 -36q0 14 10 18q-2 -26 18 -40q-2 24 12 34q4 12 -2 24z" fill="var(--r)"/><path d="M432 168q-4 -14 8 -24q2 10 10 14q2 6 -2 10z" fill="#fff"/>':''}
+${evening?'':`${glass?'<ellipse cx="516" cy="384" rx="62" ry="15" fill="#8cc8d2" stroke="#fff" stroke-width="2"/>':''}<g transform="translate(${glass?0:-10},${glass?0:-78})" fill="#fff" stroke="#000" stroke-width="2.5" stroke-linejoin="round">${glass?'<path d="M486 384l14 -26 10 24zM520 390l22 -14 6 16zM534 366l12 -16 8 18zM500 398l16 -6 -2 12z"/>':''}</g>
+<rect x="150" y="386" width="330" height="7" rx="3" fill="#b9d0d4"/>${noor(side)}${blanket?'<path d="M238 340q60 -26 128 -4q66 6 84 40l6 22h-226q-8 -40 8 -58z" fill="#fff" stroke="#000" stroke-width="3"/><path d="M250 352l-6 44M292 338l-4 58M336 336v60M382 346l6 50M424 362l10 34" stroke="var(--b)" stroke-width="9"/>':''}${plaster?`<rect x="${side?192:294}" y="${side?386:372}" width="17" height="11" fill="#fff" stroke="#000" stroke-width="2"/>`:''}`}
+${!evening&&!bramGone?person({x:bramBack?668:606,y:bramBack?202:220,leg:'#6d8f96',foot:skin2,top:'#fff',skin:skin2,arms:`<path d="M-24 50l-10 34 24 -46M24 50l10 34 -24 -46" stroke="${skin2}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,hair:'<path d="M-22 12q0 -22 22 -22t22 22q-8 -10 -22 -10t-22 10z" fill="#5a4330"/>',mouth:'M-5 26q5 -6 10 0'}):''}
+${yas&&!bramGone?person({x:76,y:140,leg:'#000',foot:'#fff',top:'#fff',skin:dark,arms:`<path d="M-24 52l-6 40" stroke="${dark}" stroke-width="10" stroke-linecap="round"/><path d="M24 52l14 14 -16 -40" stroke="${dark}" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="6" width="9" height="22" fill="var(--r)"/>`,hair:'<path d="M-23 26q-6 -40 23 -40t23 40l-5 -18q-16 0 -24 -8q-6 8 -13 10z" fill="#000"/>',mouth:'M-4 25h8'}):''}
+${N[i].type=='spots'?[['pan','Pan op het vuur',394,100,130,96],['glas','Glas op de grond',448,344,130,66],['bram','Bram',566,214,82,130],['noor','Noor',170,326,274,76],['raam','Raam',156,60,116,102],['klok','Klok',290,40,84,84],['plant','Plant',286,126,74,70],['koelkast','Koelkast',582,96,92,116]].filter(h=>!S.sp.includes(h[0])).map(h=>`<g class="hot" tabindex="0" role="button" data-h="${h[0]}" aria-label="${h[1]}"><rect x="${h[2]}" y="${h[3]}" width="${h[4]}" height="${h[5]}"/></g>`).join(''):''}
+</svg>`}
+const closeup=()=>`<svg viewBox="0 0 720 420" role="img" aria-label="Noor van dichtbij, haar hoofd achterover en haar borstkas in beeld">
+<rect width="720" height="420" fill="var(--b)"/><rect y="330" width="720" height="90" fill="#fff"/><rect y="326" width="720" height="6" fill="#000"/>
+<path d="M58 326q-40 -120 60 -166l60 60 -30 106z" fill="#000"/>
+<path d="M100 326q-18 -78 28 -122q20 -22 44 -26l14 -26q10 -4 12 8l2 22q16 2 16 12l-4 8q12 6 8 16l-6 6q22 20 26 44l70 18v40z" fill="${skin}"/>
+<path d="M146 196q10 -8 20 -4" stroke="#000" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M200 212l14 2" stroke="#000" stroke-width="4"/><path d="M112 262q-14 6 -8 22t18 6" stroke="${dark}" stroke-width="5" fill="none"/>
+<g id="chest"><path d="M286 330v-44q20 -46 130 -66q130 -14 304 22v88z" fill="var(--r)"/></g>
+<path d="M430 326q60 -34 290 -28v32h-290z" fill="${skin}"/>
+<g id="air" opacity="0" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M224 176q16 -16 6 -34t8 -34"/><path d="M248 186q18 -14 12 -34t12 -32"/></g>
+</svg>`;
+
+/* SPEL */
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const miss=()=>{S.miss[S.i]=(S.miss[S.i]||0)+1};
+const draw=()=>{$('#stage').innerHTML=N[S.i].type=='breath'&&!S.ok?closeup():kitchen();bindSpots()};
+function chrome(){
+ const n=N[S.i],cur=n.step,past=S.i>15;
+ $('#steps').innerHTML=STEPS.map((s,k)=>`<li class="${cur===k&&!past?'now':past||k<(cur??0)?'done':''}"${cur===k?' aria-current="step"':''}>${k+1}. ${s}</li>`).join('');
+ const hide=n.recall&&!S.ok;
+ $('#tiles').innerHTML=PR.map((p,k)=>S.got.includes(k)&&!hide?`<li class="got">${p}</li>`:`<li>Principe ${k+1}: nog te ontdekken</li>`).join('');
+}
+function feedback(good,title,txt,next){
+ let f=$('.fb');if(!f){f=document.createElement('div');$('#panel').append(f)}
+ f.className='fb'+(good?' good':'');f.innerHTML=`<b>${title}</b><p>${txt}</p>`;
+ if(next){S.ok=1;const n=N[S.i];if(n.p!=null&&!S.got.includes(n.p))S.got.push(n.p);draw();chrome();
+  const b=document.createElement('button');b.className='go';b.id='next';b.textContent='Verder';b.onclick=()=>go(S.i+1);f.after(b);b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})}
+}
+function go(i){cancelAnimationFrame(raf);S.i=i;S.ok=0;render();scrollTo(0,0)}
+function render(){
+ const n=N[S.i],P=$('#panel');draw();chrome();
+ if(n.type=='end')return end();
+ P.innerHTML=`<h2>${n.t}</h2>${n.x.map(p=>`<p>${p}</p>`).join('')}`;
+ if(n.type=='info'){P.insertAdjacentHTML('beforeend',`<p>Je maakt keuzes en ziet wat er gebeurt. Een fout mag, je probeert gewoon opnieuw. Reken op ongeveer 10 minuten.</p><button class="go" id="start">${n.btn}</button>`);$('#start').onclick=()=>go(1)}
+ if(n.type=='choice'){const d=box();shuffle(n.o).forEach((o,k)=>{const b=btn(d,o[0],'o'+k);b.onclick=()=>{
+   if(o===n.o[0]){b.className='ok';d.querySelectorAll('button').forEach(e=>e.disabled=true);feedback(1,n.p!=null?'Principe ontdekt: '+PR[n.p].toLowerCase():'Dat klopt',o[1],1)}
+   else{miss();b.className='no';b.disabled=true;feedback(0,'Kijk wat er gebeurt',o[1])}}})}
+ if(n.type=='spots'){P.insertAdjacentHTML('beforeend','<ul class="found" id="found"></ul>');list()}
+ if(n.type=='order'){let k=0;const d=box();shuffle(n.o).forEach((o,j)=>{const b=btn(d,o,'o'+j);b.onclick=()=>{
+   if(o===n.o[k]){k++;b.className='ok';b.disabled=true;b.textContent=k+'. '+o;$('.fb')?.remove();if(k==n.o.length)feedback(1,'Juiste volgorde',n.ok,1)}
+   else{miss();feedback(0,'Nog niet',n.hint[k])}}})}
+ if(n.type=='multi'){const d=box(),on=new Set(),need=n.o.filter(o=>o[0]).length;shuffle(n.o).forEach((o,j)=>{const b=btn(d,o[1],'o'+j);b.setAttribute('aria-pressed',false);b.onclick=()=>{on.has(o)?on.delete(o):on.add(o);b.className=on.has(o)?'on':'';b.setAttribute('aria-pressed',on.has(o));c.disabled=on.size!=need;c.textContent=`Controleer (${on.size} van ${need})`}});
+  const c=document.createElement('button');c.className='go';c.id='check';c.disabled=true;c.textContent=`Controleer (0 van ${need})`;P.append(c);
+  c.onclick=()=>{const wrong=[...on].filter(o=>!o[0]).length;if(wrong){miss();feedback(0,`${wrong} van je keuzes ${wrong>1?'kloppen':'klopt'} niet`,n.no)}else{c.remove();d.querySelectorAll('button').forEach(b=>b.disabled=true);feedback(1,'Volledig juist',n.ok,1)}}}
+ if(n.type=='breath')breath(n);
+}
+const box=()=>{const d=document.createElement('div');d.className='opts';$('#panel').append(d);return d};
+const btn=(d,t,id)=>{const b=document.createElement('button');b.id=id;b.textContent=t;d.append(b);return b};
+
+const SPOT={pan:['Voor iedereen: brand','De pan staat in brand. Je zet het vuur uit en legt het deksel op de pan.'],glas:['Voor jou en Noor: scherven','Je veegt het glas en het water weg waar jij zult knielen.'],bram:['Voor Bram: blote voeten','Je vraagt Bram kalm om achteruit te gaan, weg van het glas.'],
+ noor:'Noor is het slachtoffer, niet het gevaar. Maak het eerst veilig, dan ga je naar haar toe.',raam:'Het raam is geen gevaar. Kijk naar wat iemand kan verwonden.',klok:'De klok is geen gevaar. Kijk naar wat iemand kan verwonden.',plant:'De plant staat stevig. Kijk naar wat iemand kan verwonden.',koelkast:'De koelkast is geen gevaar. Kijk naar wat iemand kan verwonden.'};
+const list=()=>{const f=$('#found');if(f)f.innerHTML=S.sp.map(h=>`<li><b>${SPOT[h][0]}.</b> ${SPOT[h][1]}</li>`).join('')};
+function bindSpots(){document.querySelectorAll('.hot').forEach(g=>{const f=()=>{if(S.ok)return;const h=g.dataset.h;
+  if(Array.isArray(SPOT[h])){S.sp.push(h);$('.fb')?.remove();list();if(S.sp.length==3)feedback(1,'De keuken is veilig','Je dacht aan jezelf, aan het slachtoffer en aan de omstaanders. Nu kun je naar Noor.',1);else draw()}
+  else{miss();feedback(0,'Hier zit het gevaar niet',SPOT[h])}};
+  g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}})}
+
+function breath(n){
+ const P=$('#panel');P.insertAdjacentHTML('beforeend','<div id="clock">10</div><div class="bar"><i id="fill"></i></div><p id="sense" style="margin-top:12px;min-height:24px"></p><button class="go" id="run">Start de controle</button>');
+ const d=box();d.hidden=true;
+ const A=[['Ja, ze ademt normaal','ja'],['Nee, ze ademt niet normaal','nee'],['Ik twijfel','tw']].map(([t,v],k)=>{const b=btn(d,t,'o'+k);b.onclick=()=>{
+  if(v=='ja'){cancelAnimationFrame(raf);b.className='ok';A.forEach(e=>e.disabled=true);feedback(1,'Dat klopt','Haar borstkas ging rustig op en neer, je hoorde haar ademen en je voelde lucht op je wang. Let op: af en toe happen naar lucht (gaspen) is geen normale ademhaling. Dan start je meteen met reanimeren.',1)}
+  else{miss();b.className='no';b.disabled=true;feedback(0,v=='tw'?'Goede reflex, maar kijk nog eens':'Kijk nog eens',v=='tw'?'Bij echte twijfel handel je alsof iemand niet normaal ademt: 112, AED en reanimeren. In dit spel mag je de controle nog eens doen.':'Zag je haar borstkas rustig omhoog komen? Hier zou je iemand reanimeren die zelf ademt. Doe de controle opnieuw.');$('#run').hidden=false}};return b});
+ $('#run').onclick=()=>{cancelAnimationFrame(raf);$('#run').hidden=true;$('#run').textContent='Controleer opnieuw';d.hidden=false;$('.fb')?.remove();const t0=performance.now();let last='';
+  const f=t=>{const s=Math.max(0,(t-t0)/1000),v=Math.max(0,Math.sin((s-.9)*2*Math.PI/3.9)),c=$('#chest'),a=$('#air');if(!c)return;
+   c.setAttribute('transform',`translate(0 330) scale(1 ${1+.2*v}) translate(0 -330)`);const out=Math.max(0,Math.sin((s-2.6)*2*Math.PI/3.9));a.setAttribute('opacity',out);a.setAttribute('transform',`translate(${out*8} ${-out*14})`);
+   $('#clock').textContent=Math.max(0,Math.ceil(10-s));$('#fill').style.width=Math.min(100,s*10)+'%';
+   const m=v>.2?'Haar borstkas komt omhoog.':out>.2?'Je hoort en voelt lucht aan haar mond.':'Stil.';if(m!=last)$('#sense').textContent=last=m;
+   if(s<10)raf=requestAnimationFrame(f);else{$('#sense').textContent='De 10 seconden zijn om. Beslis nu.';c.removeAttribute('transform');a.setAttribute('opacity',0);$('#run').hidden=false}};
+  raf=requestAnimationFrame(f)};
+}
+function end(){
+ const c={s:[0,0],p:[0,0],w:[0,0]},rev=[];SCORED.forEach(i=>{const n=N[i];c[n.cat][1]++;S.miss[i]?rev.push(n):c[n.cat][0]++});
+ const L={s:'Vier stappen',p:'Zes principes',w:'Uitleggen waarom'};
+ const sum=Object.keys(c).map(k=>`${L[k]}: ${c[k][0]} van ${c[k][1]}`).join('\n');
+ $('#panel').innerHTML=`<h2>Noor is in goede handen</h2><p>Zoveel onderdelen had je van de eerste keer juist. Dit zijn geen examenpunten. Je ziet wel waar je nog op kunt oefenen.</p>
+ <div class="res">${Object.keys(c).map(k=>`<div><strong>${c[k][0]}/${c[k][1]}</strong>${L[k]}</div>`).join('')}</div>
+ ${rev.length?`<h3>Herhaal dit nog eens</h3><ul class="rev">${rev.map(n=>`<li><b>${n.name}</b>${n.type=='choice'?n.o[0][0]+' '+n.o[0][1]:n.type=='order'?n.o.map((o,k)=>k+1+'. '+o).join(' '):n.type=='spots'?'Denk aan jezelf, het slachtoffer en de omstaanders.':n.type=='breath'?'Kijk, luister en voel maximaal 10 seconden. Bij twijfel handel je alsof iemand niet normaal ademt.':n.ok}</li>`).join('')}</ul>`:'<p><b>Alles van de eerste keer juist.</b> Probeer elke stap nu luidop uit te leggen, zoals op het examen.</p>'}
+ <h3>Denk even na</h3><p><label for="refl">Welke stap vind jij het moeilijkst, en waarom?</label></p><textarea id="refl"></textarea>
+ <button class="go" id="copy">Kopieer mijn resultaat</button> <button class="go" id="again">Speel opnieuw</button><p id="msg" role="status" style="margin-top:12px"></p>`;
+ $('#refl').value=S.refl||'';$('#refl').oninput=e=>S.refl=e.target.value;
+ $('#again').onclick=()=>{S=fresh();render();scrollTo(0,0)};
+ $('#copy').onclick=async()=>{const t=`Noodgeval in de leefgroep\n${sum}\nTe herhalen: ${rev.map(n=>n.name).join(', ')||'niets'}\nMijn reflectie: ${$('#refl').value.trim()||'nog niet ingevuld'}`;
+  try{await navigator.clipboard.writeText(t);$('#msg').textContent='Gekopieerd. Plak het in Canvas of in je notities.'}catch{$('#msg').style.whiteSpace='pre-line';$('#msg').textContent=t}};
+}
+const boot=d=>{if(d&&N[d.i]){S={...fresh(),...d,ok:0};if(N[S.i].type=='spots')S.sp=[]}render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
